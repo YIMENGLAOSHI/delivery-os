@@ -1,11 +1,7 @@
 version: 2
 updates:
-  # 本仓运行时零依赖（只用标准库），pip 更新预期为空操作；保留条目以便将来引入依赖时自动纳管。
-  - package-ecosystem: "pip"
-    directory: "/"
-    schedule:
-      interval: "weekly"
-    open-pull-requests-limit: 5
+  # 本仓运行时零依赖（只用 Python 标准库），没有 requirements / pyproject 可解析；
+  # 配置 pip 条目会让 Dependabot 每次以 dependency_file_not_found 失败，故只纳管 GitHub Actions。
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
