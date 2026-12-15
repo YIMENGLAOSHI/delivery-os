@@ -1,0 +1,35 @@
+{
+  "$schema": "../../schema/milestone.schema.json",
+  "schema_version": "1.0.0",
+  "id": "M3",
+  "charter_ref": "CHARTER-EXAMPLE-0001",
+  "title": "独立复算与交接",
+  "example": true,
+  "example_note": "虚构样例：日期与角色为演示用途。",
+  "objective": "取得独立方复算记录（AC-04）并完成交接；拿不到独立方证据时，按未验证项移交，不升级为 delivered。",
+  "deliverables": [
+    "02-验收/acceptance-record.json",
+    "04-交接/handover.json"
+  ],
+  "acceptance_refs": [
+    { "criterion_ref": "AC-04", "required_level": "externally_validated" }
+  ],
+  "owner": { "role": "验收负责人", "name": "（示例角色）验收负责人" },
+  "status": "blocked",
+  "planned_start": "2026-01-21",
+  "planned_end": "2026-01-30",
+  "actual_start": "2026-01-21",
+  "depends_on": ["M2"],
+  "change_refs": ["CL-002"],
+  "rollback_condition": {
+    "trigger": "独立方证据在交接后被撤回，或发现复算范围与判据不符",
+    "action": "按交接退回政策整包退回，重新验收并新开变更记录",
+    "owner": { "role": "验收负责人", "name": "（示例角色）验收负责人" }
+  },
+  "not_verified": {
+    "reason": "试点周期内未取得独立于交付方的第三方复算记录",
+    "needed_to_verify": "独立方复算记录（party + reference + validated_at + 覆盖范围）",
+    "owner": { "role": "验收负责人", "name": "（示例角色）验收负责人" }
+  },
+  "notes": "blocked 不等于通过：AC-04 保持 not_verified 并移交。"
+}

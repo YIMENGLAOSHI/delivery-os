@@ -1,0 +1,92 @@
+{
+  "acceptance_receipt_core_sha256": "3317b8e799b418e00ebf81731014202219ee58ea3fad4970e032daefab2d9c43",
+  "core_sha256": "159c3b923beb487f4d6ec073ada2352797afba8b28bdf84d8117d5d059483026",
+  "files": [
+    {
+      "bytes": 9192,
+      "path": "00-需求确认/pilot-charter.json",
+      "sha256": "8a40baf1fe0e9cc996fa822ba0215af0f2feb45f3d601081cf961c5b5c57cea5"
+    },
+    {
+      "bytes": 1379,
+      "path": "01-里程碑/M1.json",
+      "sha256": "5cbda47d17c4f6fbc02404ce32fbd6dd8e2afe4b7f5381f8b8e55459e5bbf3fa"
+    },
+    {
+      "bytes": 1368,
+      "path": "01-里程碑/M2.json",
+      "sha256": "a0c218af17ae3430ffb7e5b2cb322fdad411c00cb26e7dc2f745c0ef7681336d"
+    },
+    {
+      "bytes": 1552,
+      "path": "01-里程碑/M3.json",
+      "sha256": "368400a1fe9845e5a9c81ad19ddf7c79de4c0dfc1e41b92351433df4b31157ad"
+    },
+    {
+      "bytes": 10208,
+      "path": "02-验收/acceptance-record.json",
+      "sha256": "3653441bda4d65dcbda3f13445acc47f71b4151006bddd26b22ff815989a805a"
+    },
+    {
+      "bytes": 3247,
+      "path": "03-变更/change-log.json",
+      "sha256": "84c695b75b547b0d290bafdd126d185c863cf22b64fd0710b283c3a3875fff9f"
+    },
+    {
+      "bytes": 4798,
+      "path": "04-交接/handover.json",
+      "sha256": "c931f8688194c02c60287efaeb642e0f94413a4ae6d5ee0e6420920dfa273274"
+    },
+    {
+      "bytes": 2743,
+      "path": "README.md",
+      "sha256": "d3af55dbf81e57ee8c996a49a4ff808606fb5c5e7ee676a1ada7b71681e3dd1c"
+    },
+    {
+      "bytes": 173,
+      "path": "evidence/E-001-validator-selftest.log",
+      "sha256": "f7bd4d507e8de7b4cf39e6070c4dc55aabd882c828a84e2882d479dd9486663a"
+    },
+    {
+      "bytes": 286,
+      "path": "evidence/E-002-selftest.receipt.json",
+      "sha256": "fd5e56868dbb866cb09f2a5ac069ac8b475ddd64030f7aba785699e36ec92d0c"
+    },
+    {
+      "bytes": 129,
+      "path": "evidence/E-003-raw-input.csv",
+      "sha256": "25548c2c63b3134aed5f71dd6a7ad8eda48762898dbb69ad56e2e18c0a40cc9a"
+    },
+    {
+      "bytes": 792,
+      "path": "evidence/E-004-snapshot.csv",
+      "sha256": "ad5efd6ee5e92a11dc5cf13a3857b89f1230125209a1963e469c0b6addc438c5"
+    },
+    {
+      "bytes": 131,
+      "path": "evidence/E-005-metrics.csv",
+      "sha256": "4622576bfc8a4514c925b44f3cec2aa9a1ee06aae88de6de14f3324434d4119b"
+    },
+    {
+      "bytes": 989,
+      "path": "evidence/E-006-rerun.log",
+      "sha256": "1019270c1cd5e9093e2231649ac2cf5173bcdaaed676d2cb641aea783ddf6f06"
+    },
+    {
+      "bytes": 2677,
+      "path": "evidence/repro/make_metrics.py",
+      "sha256": "833fa2444baebd3cac1aa131d7fc428e48f706cdec98199f603d032e544464d0"
+    },
+    {
+      "bytes": 1441,
+      "path": "evidence/repro/make_snapshot.py",
+      "sha256": "5562534c8152af0da0703bf0103d8043c4730fd13c6cf395c3a24f231e28897d"
+    }
+  ],
+  "manifest_sha256": "6300c0ae0617c37633e7acc394159e3a675e4f8aada22b0acdaf2c2bab024937",
+  "package_id": "EXAMPLE-PILOT-0001",
+  "receipt_id": "package",
+  "tool": "delivery_check",
+  "tool_version": "1.0.0",
+  "total_files": 16
+}

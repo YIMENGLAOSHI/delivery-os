@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/yimeng2026/delivery-os/blob/main/schema/handover.schema.json",
+  "title": "Handover（运维交接）",
+  "description": "交接记录：交接范围、运维任务、覆盖的里程碑与验收项、随包带走的证据等级、未验证项移交、回滚条件与退回政策、签字。未验证项必须逐条移交，不得在交接时消失。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "schema_version",
+    "id",
+    "package_id",
+    "charter_ref",
+    "acceptance_ref",
+    "example",
+    "status",
+    "scope_handed_over",
+    "operations",
+    "milestone_refs",
+    "acceptance_refs",
+    "carried_levels",
+    "not_verified_handover",
+    "rollback_conditions",
+    "return_policy",
+    "signoff",
+    "boundaries"
+  ],
+  "properties": {
+    "$schema": { "type": "string", "pattern": "^[^\\s]*handover\\.schema\\.json$" },
+    "schema_version": { "const": "1.0.0" },
+    "id": { "$ref": "common.defs.json#/$defs/id" },
+    "package_id": { "$ref": "common.defs.json#/$defs/id" },
+    "charter_ref": { "$ref": "common.defs.json#/$defs/id" },
+    "acceptance_ref": { "$ref": "common.defs.json#/$defs/id" },
+    "example": { "type": "boolean" },
+    "example_note": { "type": "string", "minLength": 4 },
+    "status": { "$ref": "common.defs.json#/$defs/package_status" },
+    "scope_handed_over": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["item", "location", "owner"],
+        "properties": {
+          "item": { "type": "string", "minLength": 2 },
+          "location": { "type": "string", "minLength": 2 },
+          "owner": { "$ref": "common.defs.json#/$defs/owner" },
+          "sha256": { "$ref": "common.defs.json#/$defs/sha256" }
+        }
+      }
+    },
+    "operations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "task", "cadence", "owner"],
+        "properties": {
+          "id": { "$ref": "common.defs.json#/$defs/id" },
+          "task": { "type": "string", "minLength": 4 },
+          "cadence": { "type": "string", "minLength": 2 },
+          "runbook_ref": { "type": "string" },
+          "owner": { "$ref": "common.defs.json#/$defs/owner" }
+        }
+      }
+    },
+    "milestone_refs": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "common.defs.json#/$defs/id" }
+    },
+    "acceptance_refs": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "common.defs.json#/$defs/id" },
+      "description": "验收项编号（acceptance-record.items[].id），必须全量覆盖。"
+    },
+    "carried_levels": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["acceptance_item_ref", "level"],
+        "properties": {
+          "acceptance_item_ref": { "$ref": "common.defs.json#/$defs/id" },
+          "level": {
+            "oneOf": [
+              { "$ref": "common.defs.json#/$defs/evidence_level" },
+              { "type": "null" }
+            ]
+          },
+          "note": { "type": "string" }
+        }
+      },
+      "description": "随包带走的证据等级：必须与验收记录逐项一致，不得在交接时升级。"
+    },
+    "not_verified_handover": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["ref", "reason", "needed_to_verify", "owner"],
+        "properties": {
+          "ref": { "$ref": "common.defs.json#/$defs/id" },
+          "reason": { "type": "string", "minLength": 4 },
+          "needed_to_verify": { "type": "string", "minLength": 4 },
+          "owner": { "$ref": "common.defs.json#/$defs/owner" },
+          "due": {
+            "oneOf": [
+              { "$ref": "common.defs.json#/$defs/date" },
+              { "type": "null" }
+            ]
+          }
+        }
+      }
+    },
+    "rollback_conditions": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "common.defs.json#/$defs/rollback_condition" }
+    },
+    "return_policy": { "type": "string", "minLength": 8 },
+    "support_window": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["assumptions"],
+      "properties": {
+        "start": { "$ref": "common.defs.json#/$defs/date" },
+        "end": { "$ref": "common.defs.json#/$defs/date" },
+        "assumptions": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 2 } }
+      }
+    },
+    "signoff": {
+      "type": "array",
+      "items": { "$ref": "common.defs.json#/$defs/signoff" }
+    },
+    "boundaries": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 4 } },
+    "notes": { "type": "string" }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "example": { "const": true } }, "required": ["example"] },
+      "then": { "required": ["example_note"] }
+    }
+  ]
+}

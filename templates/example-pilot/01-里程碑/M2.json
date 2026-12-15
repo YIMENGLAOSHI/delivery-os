@@ -1,0 +1,33 @@
+{
+  "$schema": "../../schema/milestone.schema.json",
+  "schema_version": "1.0.0",
+  "id": "M2",
+  "charter_ref": "CHARTER-EXAMPLE-0001",
+  "title": "数据快照与固定种子基线可复算",
+  "example": true,
+  "example_note": "虚构样例：日期与角色为演示用途。",
+  "objective": "让 AC-02 与 AC-03 有可复算证据：快照与指标表可由包内脚本重跑并逐字节一致。",
+  "deliverables": [
+    "evidence/E-004-snapshot.csv",
+    "evidence/E-005-metrics.csv",
+    "evidence/E-006-rerun.log"
+  ],
+  "acceptance_refs": [
+    { "criterion_ref": "AC-02", "required_level": "numerically_reproduced" },
+    { "criterion_ref": "AC-03", "required_level": "numerically_reproduced" }
+  ],
+  "owner": { "role": "交付负责人", "name": "（示例角色）交付负责人" },
+  "status": "done",
+  "planned_start": "2026-01-13",
+  "planned_end": "2026-01-20",
+  "actual_start": "2026-01-13",
+  "actual_end": "2026-01-20",
+  "depends_on": ["M1"],
+  "change_refs": ["CL-003"],
+  "rollback_condition": {
+    "trigger": "重跑结果与登记哈希不一致",
+    "action": "撤回证据并重新生成；不得手改登记哈希，也不得放宽容差",
+    "owner": { "role": "交付负责人", "name": "（示例角色）交付负责人" }
+  },
+  "notes": "重跑脚本随包提供（evidence/repro/），tests/ 会重跑并比对哈希。"
+}

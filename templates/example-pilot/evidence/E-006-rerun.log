@@ -1,0 +1,10 @@
+# 样例夹具：重跑记录（虚构，仅演示格式；数字来自本包 evidence/repro/ 的真实重跑）
+run=1 command=python3 evidence/repro/make_snapshot.py --in evidence/E-003-raw-input.csv --out evidence/E-004-snapshot.csv
+run=1 output_sha256=ad5efd6ee5e92a11dc5cf13a3857b89f1230125209a1963e469c0b6addc438c5
+run=2 command=python3 evidence/repro/make_snapshot.py --in evidence/E-003-raw-input.csv --out <tmp>/snapshot.csv
+run=2 output_sha256=ad5efd6ee5e92a11dc5cf13a3857b89f1230125209a1963e469c0b6addc438c5
+run=1 command=python3 evidence/repro/make_metrics.py --in evidence/E-003-raw-input.csv --out evidence/E-005-metrics.csv --seed 42
+run=1 output_sha256=4622576bfc8a4514c925b44f3cec2aa9a1ee06aae88de6de14f3324434d4119b
+run=2 command=python3 evidence/repro/make_metrics.py --in evidence/E-003-raw-input.csv --out <tmp>/metrics.csv --seed 42
+run=2 output_sha256=4622576bfc8a4514c925b44f3cec2aa9a1ee06aae88de6de14f3324434d4119b
+result=identical（两次输出逐字节一致）

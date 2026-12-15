@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/yimeng2026/delivery-os/blob/main/schema/milestone.schema.json",
+  "title": "Milestone（里程碑）",
+  "description": "一个里程碑 = 一组交付物 + 它负责的验收标准 + 责任人 + 计划/实际日期 + 回滚条件。blocked 状态必须写明未验证原因与解除条件。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "schema_version",
+    "id",
+    "charter_ref",
+    "title",
+    "objective",
+    "deliverables",
+    "acceptance_refs",
+    "owner",
+    "status",
+    "planned_start",
+    "planned_end",
+    "rollback_condition"
+  ],
+  "properties": {
+    "$schema": { "type": "string", "pattern": "^[^\\s]*milestone\\.schema\\.json$" },
+    "schema_version": { "const": "1.0.0" },
+    "id": { "$ref": "common.defs.json#/$defs/id" },
+    "charter_ref": { "$ref": "common.defs.json#/$defs/id" },
+    "title": { "type": "string", "minLength": 4 },
+    "example": { "type": "boolean" },
+    "example_note": { "type": "string", "minLength": 4 },
+    "objective": { "type": "string", "minLength": 4 },
+    "deliverables": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 2 }
+    },
+    "acceptance_refs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["criterion_ref", "required_level"],
+        "properties": {
+          "criterion_ref": { "$ref": "common.defs.json#/$defs/id" },
+          "required_level": { "$ref": "common.defs.json#/$defs/evidence_level" }
+        }
+      },
+      "description": "本里程碑负责的验收标准（charter.acceptance_criteria[].id）及其要求的证据等级；等级必须与 charter 判据一致。"
+    },
+    "owner": { "$ref": "common.defs.json#/$defs/owner" },
+    "status": {
+      "type": "string",
+      "enum": ["planned", "in_progress", "done", "blocked", "rolled_back"]
+    },
+    "planned_start": { "$ref": "common.defs.json#/$defs/date" },
+    "planned_end": { "$ref": "common.defs.json#/$defs/date" },
+    "actual_start": { "$ref": "common.defs.json#/$defs/date" },
+    "actual_end": { "$ref": "common.defs.json#/$defs/date" },
+    "depends_on": { "type": "array", "items": { "$ref": "common.defs.json#/$defs/id" } },
+    "change_refs": { "type": "array", "items": { "$ref": "common.defs.json#/$defs/id" } },
+    "rollback_condition": { "$ref": "common.defs.json#/$defs/rollback_condition" },
+    "not_verified": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reason", "needed_to_verify", "owner"],
+      "properties": {
+        "reason": { "type": "string", "minLength": 4 },
+        "needed_to_verify": { "type": "string", "minLength": 4 },
+        "owner": { "$ref": "common.defs.json#/$defs/owner" }
+      }
+    },
+    "notes": { "type": "string" }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "example": { "const": true } }, "required": ["example"] },
+      "then": { "required": ["example_note"] }
+    },
+    {
+      "if": { "properties": { "status": { "const": "blocked" } }, "required": ["status"] },
+      "then": { "required": ["not_verified"] }
+    }
+  ]
+}

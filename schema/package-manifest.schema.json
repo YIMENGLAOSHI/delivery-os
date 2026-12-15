@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/yimeng2026/delivery-os/blob/main/schema/package-manifest.schema.json",
+  "title": "Package manifest（交付包清单，脚本生成）",
+  "description": "由 tools/delivery_check.py seal 生成的交付包清单：登记包内每个文件的 SHA-256 与字节数、文档类型、验收项等级与未验证项。禁止手改；seal --check 会重算并逐字节比对。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "schema",
+    "package_id",
+    "title",
+    "example",
+    "status",
+    "tool",
+    "total_files",
+    "files",
+    "documents",
+    "levels",
+    "not_verified",
+    "generated_by"
+  ],
+  "properties": {
+    "$schema": { "type": "string", "pattern": "^[^\\s]*package-manifest\\.schema\\.json$" },
+    "schema": { "const": "delivery-os.package/1" },
+    "package_id": { "$ref": "common.defs.json#/$defs/id" },
+    "title": { "type": "string", "minLength": 4 },
+    "example": { "type": "boolean" },
+    "status": { "$ref": "common.defs.json#/$defs/package_status" },
+    "tool": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version"],
+      "properties": {
+        "name": { "const": "delivery_check" },
+        "version": { "type": "string", "minLength": 1 }
+      }
+    },
+    "total_files": { "type": "integer", "minimum": 0 },
+    "files": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "role", "sha256", "bytes"],
+        "properties": {
+          "path": { "$ref": "common.defs.json#/$defs/relpath" },
+          "role": { "type": "string", "enum": ["document", "evidence", "other"] },
+          "kind": { "type": ["string", "null"] },
+          "sha256": { "$ref": "common.defs.json#/$defs/sha256" },
+          "bytes": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "documents": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "kind", "id"],
+        "properties": {
+          "path": { "$ref": "common.defs.json#/$defs/relpath" },
+          "kind": {
+            "type": "string",
+            "enum": ["pilot-charter", "milestone", "acceptance-record", "change-log", "handover"]
+          },
+          "id": { "$ref": "common.defs.json#/$defs/id" }
+        }
+      }
+    },
+    "levels": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["package_claimed_level", "items"],
+      "properties": {
+        "package_claimed_level": {
+          "oneOf": [
+            { "$ref": "common.defs.json#/$defs/evidence_level" },
+            { "type": "null" }
+          ]
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "item_id",
+              "criterion_id",
+              "status",
+              "required_level",
+              "supported_level",
+              "claimed_level"
+            ],
+            "properties": {
+              "item_id": { "$ref": "common.defs.json#/$defs/id" },
+              "criterion_id": { "$ref": "common.defs.json#/$defs/id" },
+              "status": { "$ref": "common.defs.json#/$defs/item_status" },
+              "required_level": { "$ref": "common.defs.json#/$defs/evidence_level" },
+              "supported_level": {
+                "oneOf": [
+                  { "$ref": "common.defs.json#/$defs/evidence_level" },
+                  { "type": "null" }
+                ]
+              },
+              "claimed_level": {
+                "oneOf": [
+                  { "$ref": "common.defs.json#/$defs/evidence_level" },
+                  { "type": "null" }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "not_verified": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["source", "ref", "reason", "owner"],
+        "properties": {
+          "source": { "type": "string", "enum": ["charter", "acceptance", "handover"] },
+          "ref": { "$ref": "common.defs.json#/$defs/id" },
+          "reason": { "type": "string", "minLength": 4 },
+          "needed_to_verify": { "type": ["string", "null"] },
+          "owner": { "$ref": "common.defs.json#/$defs/owner" }
+        }
+      }
+    },
+    "generated_by": { "type": "string", "minLength": 4 }
+  }
+}

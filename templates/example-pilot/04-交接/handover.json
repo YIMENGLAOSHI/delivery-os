@@ -1,0 +1,111 @@
+{
+  "$schema": "../../schema/handover.schema.json",
+  "schema_version": "1.0.0",
+  "id": "HANDOVER-EXAMPLE-0001",
+  "package_id": "EXAMPLE-PILOT-0001",
+  "charter_ref": "CHARTER-EXAMPLE-0001",
+  "acceptance_ref": "ACCEPT-EXAMPLE-0001",
+  "example": true,
+  "example_note": "虚构样例：交接条款、日期与签字均为演示用途，不构成任何真实约定。",
+  "status": "pilot",
+  "scope_handed_over": [
+    {
+      "item": "交付包目录（文档 + 证据 + 清单 + 回执）",
+      "location": "templates/example-pilot/",
+      "owner": { "role": "接收方", "name": "（示例角色）接收方" }
+    },
+    {
+      "item": "校验器与格式规范",
+      "location": "tools/delivery_check.py + schema/",
+      "owner": { "role": "接收方", "name": "（示例角色）接收方" }
+    },
+    {
+      "item": "重跑脚本（快照与指标表）",
+      "location": "templates/example-pilot/evidence/repro/",
+      "owner": { "role": "接收方", "name": "（示例角色）接收方" }
+    }
+  ],
+  "operations": [
+    {
+      "id": "OP-01",
+      "task": "每次改动后重跑 check 与 seal --check，确认无 FAIL、生成物无漂移",
+      "cadence": "每次提交",
+      "runbook_ref": "README.md#快速开始",
+      "owner": { "role": "接收方", "name": "（示例角色）接收方" }
+    },
+    {
+      "id": "OP-02",
+      "task": "未验证项解除后重新验收，并新开变更记录（不得直接改写验收结论）",
+      "cadence": "按需",
+      "runbook_ref": "docs/DELIVERY-PLAYBOOK.md",
+      "owner": { "role": "验收负责人", "name": "（示例角色）验收负责人" }
+    }
+  ],
+  "milestone_refs": ["M1", "M2", "M3"],
+  "acceptance_refs": ["AI-01", "AI-02", "AI-03", "AI-04"],
+  "carried_levels": [
+    { "acceptance_item_ref": "AI-01", "level": "machine_checked", "note": "交付流程被机器检查接受" },
+    { "acceptance_item_ref": "AI-02", "level": "numerically_reproduced", "note": "快照可重跑复现" },
+    { "acceptance_item_ref": "AI-03", "level": "numerically_reproduced", "note": "固定种子指标表可重跑复现" },
+    { "acceptance_item_ref": "AI-04", "level": null, "note": "未验证，不带等级交接" }
+  ],
+  "not_verified_handover": [
+    {
+      "ref": "AI-04",
+      "reason": "试点周期内未取得独立于交付方的第三方复算记录",
+      "needed_to_verify": "独立方复算记录（party + reference + validated_at + 覆盖范围）",
+      "owner": { "role": "验收负责人", "name": "（示例角色）验收负责人" },
+      "due": null
+    },
+    {
+      "ref": "NV-01",
+      "reason": "需求确认阶段即已登记：样例包不含独立方证据",
+      "needed_to_verify": "独立方复算记录（party + reference + validated_at + 覆盖范围）",
+      "owner": { "role": "验收负责人", "name": "（示例角色）验收负责人" },
+      "due": null
+    }
+  ],
+  "rollback_conditions": [
+    {
+      "id": "RB-H1",
+      "trigger": "回执 core_sha256 不可复算，或清单与重算结果不一致",
+      "action": "撤回本次封存，按 change-log 回滚到上一封存版本并重跑 seal",
+      "owner": { "role": "交付负责人", "name": "（示例角色）交付负责人" }
+    },
+    {
+      "id": "RB-H2",
+      "trigger": "接收方复核发现证据与登记哈希不符",
+      "action": "整包退回并写明触发哪条回滚条件；退回不等于验收通过",
+      "owner": { "role": "接收方", "name": "（示例角色）接收方" }
+    }
+  ],
+  "return_policy": "（示例条款，非真实约定）接收方在交接后 5 个工作日内可整包退回，退回时须写明触发的回滚条件；退回不等于验收通过，也不解除未验证项。",
+  "support_window": {
+    "start": "2026-01-30",
+    "end": "2026-02-28",
+    "assumptions": ["示例占位，不是真实支持承诺", "不含响应时限承诺"]
+  },
+  "signoff": [
+    {
+      "role": "交付负责人",
+      "name": "（示例角色）交付负责人",
+      "signed_at": "2026-01-30",
+      "statement": "（示例签署）交付包、回执与未验证项清单已按本文件移交。",
+      "example": true
+    },
+    {
+      "role": "接收方",
+      "name": "（示例角色）接收方",
+      "signed_at": "2026-01-30",
+      "statement": "（示例签署）已接收交付包与未验证项清单；知悉本包状态为 pilot，不是已交付。",
+      "example": true
+    }
+  ],
+  "boundaries": [
+    "本包为 pilot 状态，不得当作已交付",
+    "未验证项随包移交，不得在后续汇报中省略",
+    "不承诺未验证收益；不含客户、合同与金额",
+    "不代替法务与合规签字"
+  ],
+  "notes": "交接带的等级与验收记录逐项一致；未验证项不带等级。"
+}

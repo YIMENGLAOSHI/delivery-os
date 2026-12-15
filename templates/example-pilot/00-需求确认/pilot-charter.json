@@ -1,0 +1,222 @@
+{
+  "$schema": "../../schema/pilot-charter.schema.json",
+  "schema_version": "1.0.0",
+  "id": "CHARTER-EXAMPLE-0001",
+  "package_id": "EXAMPLE-PILOT-0001",
+  "title": "（虚构）样例试点：把可复算回执做成可验收的交付包",
+  "example": true,
+  "example_note": "虚构样例：项目、角色、日期与证据内容均为演示用途；不含真实客户、合同或金额，不构成任何真实交付。",
+  "status": "frozen",
+  "scenario": {
+    "summary": "内部试点：把一条研究线的「可复算回执」整理成可验收的交付包，用来验证交付流程本身（需求确认 → 里程碑 → 验收 → 交接），不验证任何科学或业务结论。",
+    "site": "（虚构）内部试点环境，单机离线",
+    "client": null,
+    "contract_ref": null,
+    "client_note": "样例不含客户；真实试点须在需求确认阶段由需求方确认后填写，本仓不代填、不臆造。"
+  },
+  "scope": {
+    "in_scope": [
+      "交付包格式（charter / milestone / acceptance / change-log / handover）与校验器",
+      "回执可复算（清单 + 验收回执 + 交付包回执）",
+      "未验证项的登记、保持与移交"
+    ],
+    "out_of_scope": [
+      "业务或科学结论的真伪判断",
+      "报价、合同、金额与收益承诺",
+      "法务与合规签字"
+    ]
+  },
+  "inputs": [
+    {
+      "id": "IN-01",
+      "description": "交付包格式规范（五份阶段 schema + 清单 schema）",
+      "source": "schema/"
+    },
+    {
+      "id": "IN-02",
+      "description": "交付包校验器（零依赖、离线、确定性）",
+      "source": "tools/delivery_check.py"
+    },
+    {
+      "id": "IN-03",
+      "description": "样例原始数据（夹具，10 行虚构数值）",
+      "source": "evidence/E-003-raw-input.csv"
+    }
+  ],
+  "outputs": [
+    {
+      "id": "OUT-01",
+      "description": "交付包清单、两份回执与校验报告",
+      "criterion_refs": ["AC-01"]
+    },
+    {
+      "id": "OUT-02",
+      "description": "可复算的数据快照与固定种子指标表",
+      "criterion_refs": ["AC-02", "AC-03"]
+    },
+    {
+      "id": "OUT-03",
+      "description": "交接记录与未验证项移交清单",
+      "criterion_refs": ["AC-04"]
+    }
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "AC-01",
+      "statement": "交付包结构完整：五类阶段文档齐全、全部通过 schema 校验、交叉引用可解析、回执可复算。",
+      "measure": "运行 python3 tools/delivery_check.py check --package <包>，退出码为 0 且 FAIL 计数为 0；机器回执的 core_sha256 可重算。",
+      "required_level": "machine_checked",
+      "owner": { "role": "交付负责人", "name": "（示例角色）交付负责人" },
+      "note": "本条验证的是交付流程本身，不是业务效果。"
+    },
+    {
+      "id": "AC-02",
+      "statement": "数据快照的校验和可复算：同一输入重跑得到逐字节一致的快照。",
+      "measure": "用 evidence/repro/make_snapshot.py 重跑，比对输入 / 输出 SHA-256 与登记值一致。",
+      "required_level": "numerically_reproduced",
+      "owner": { "role": "交付负责人", "name": "（示例角色）交付负责人" }
+    },
+    {
+      "id": "AC-03",
+      "statement": "固定种子下基线指标表重跑逐字节一致。",
+      "measure": "用 evidence/repro/make_metrics.py --seed 42 重跑两次，比对输出 SHA-256 完全相同。",
+      "required_level": "numerically_reproduced",
+      "owner": { "role": "交付负责人", "name": "（示例角色）交付负责人" }
+    },
+    {
+      "id": "AC-04",
+      "statement": "存在独立于交付方的第三方复算记录，覆盖 AC-02 与 AC-03 的数字。",
+      "measure": "独立方出具复算记录，含 party、reference、validated_at 与覆盖范围；口头确认不计。",
+      "required_level": "externally_validated",
+      "owner": { "role": "验收负责人", "name": "（示例角色）验收负责人" },
+      "note": "试点周期内可能拿不到；拿不到就保持 not_verified，不得降级判据或改写已冻结判据。"
+    }
+  ],
+  "schedule": {
+    "planned_start": "2026-01-05",
+    "planned_end": "2026-01-30",
+    "cadence": "每个里程碑结束做一次评审",
+    "assumptions": [
+      "日期为样例占位，不是真实排期",
+      "不含节假日与外部方响应时间"
+    ]
+  },
+  "cost_assumptions": [
+    {
+      "item": "交付负责人投入",
+      "unit": "person_day",
+      "quantity": 6,
+      "basis": "假设：3 个里程碑 × 2 人日",
+      "assumptions": [
+        "人日为假设值，未经真实试点校准",
+        "不含报价、合同金额与收益"
+      ]
+    },
+    {
+      "item": "校验器与重跑的计算时间",
+      "unit": "compute_hour",
+      "quantity": 1,
+      "basis": "假设：单机离线运行，单次封存与重跑在 1 小时量级内",
+      "assumptions": [
+        "未实测，仅为量级假设",
+        "不含硬件采购与长期运维"
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "id": "R-01",
+      "description": "格式夹具被误当成真实交付",
+      "likelihood": "medium",
+      "impact": "high",
+      "mitigation": "所有文档标 example=true；校验器 BND-EXAMPLE 强制无客户、无合同、不得标 delivered。",
+      "owner": { "role": "交付负责人", "name": "（示例角色）交付负责人" }
+    },
+    {
+      "id": "R-02",
+      "description": "未验证项在交接时消失",
+      "likelihood": "medium",
+      "impact": "high",
+      "mitigation": "校验器 BND-NOT-VERIFIED 要求 charter / 验收 / 交接 / 清单四处一致。",
+      "owner": { "role": "验收负责人", "name": "（示例角色）验收负责人" }
+    },
+    {
+      "id": "R-03",
+      "description": "证据等级越级声称",
+      "likelihood": "low",
+      "impact": "high",
+      "mitigation": "逐级核验门槛；mock 与非独立外部验证有等级上限；声称等级不得高于证据支持的水平。",
+      "owner": { "role": "验收负责人", "name": "（示例角色）验收负责人" }
+    }
+  ],
+  "exit_conditions": [
+    {
+      "id": "X-01",
+      "condition": "AC-01 ~ AC-03 全部 pass 且回执可复算",
+      "action": "进入交接",
+      "owner": { "role": "交付负责人", "name": "（示例角色）交付负责人" }
+    },
+    {
+      "id": "X-02",
+      "condition": "任一 pass 项的证据不可复算或哈希不符",
+      "action": "停止交付，按回滚条件撤回封存并新开变更记录",
+      "owner": { "role": "交付负责人", "name": "（示例角色）交付负责人" }
+    },
+    {
+      "id": "X-03",
+      "condition": "AC-04 在试点周期内拿不到独立方复算记录",
+      "action": "以 pilot 状态结束：AC-04 记 not_verified 并移交，不得升级为 delivered",
+      "owner": { "role": "验收负责人", "name": "（示例角色）验收负责人" }
+    }
+  ],
+  "rollback_conditions": [
+    {
+      "id": "RB-01",
+      "trigger": "回执 core_sha256 不可复算，或清单与重算结果不一致",
+      "action": "撤回本次封存，按 change-log 回滚到上一封存版本后重跑 seal；不得手改登记值",
+      "owner": { "role": "交付负责人", "name": "（示例角色）交付负责人" }
+    },
+    {
+      "id": "RB-02",
+      "trigger": "证据文件哈希与登记不符",
+      "action": "重新生成证据并新开变更记录；原证据保留在变更记录里，不覆盖",
+      "owner": { "role": "交付负责人", "name": "（示例角色）交付负责人" }
+    }
+  ],
+  "not_verified": [
+    {
+      "id": "NV-01",
+      "ref": "AC-04",
+      "item": "独立于交付方的第三方复算（AC-04）",
+      "reason": "样例包不含独立方证据；试点周期内未取得",
+      "needed_to_verify": "独立方复算记录（party + reference + validated_at + 覆盖范围）",
+      "owner": { "role": "验收负责人", "name": "（示例角色）验收负责人" }
+    }
+  ],
+  "roles": [
+    {
+      "role": "交付负责人",
+      "name": "（示例角色）交付负责人",
+      "responsibility": "维护交付包、证据与回执；变更先写 change-log 再改文件"
+    },
+    {
+      "role": "验收负责人",
+      "name": "（示例角色）验收负责人",
+      "responsibility": "按冻结判据逐条验收；未验证项不得放行"
+    },
+    {
+      "role": "接收方",
+      "name": "（示例角色）接收方",
+      "responsibility": "接收交付包与未验证项清单；按退回政策提出退回"
+    }
+  ],
+  "change_rule": "判据在产生结果前冻结。结果与判据不符时不得改判据迁就结果；确需修改判据时，必须新开变更记录（change-log）并由 charter.change_refs 回指，原条目保留。",
+  "change_refs": ["CL-001"],
+  "boundaries": [
+    "不承诺未验证收益",
+    "不含客户、合同与金额",
+    "不代替法务与合规签字",
+    "样例证据为夹具，不代表任何真实系统的运行结果",
+    "校验器只判结构、证据完整性与回执可复算，不判业务结论真伪"
+  ]
+}

@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: 交付包校验与测试 (py${{ matrix.python }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: 校验器自检（schema 可解析 + 正负控 + 哈希已知向量）
+        run: python3 tools/delivery_check.py selftest
+
+      - name: 样例包校验（必须无 FAIL）
+        run: python3 tools/delivery_check.py check --package templates/example-pilot
+
+      - name: 确定性：生成物与重算逐字节一致
+        run: python3 tools/delivery_check.py seal --package templates/example-pilot --check
+
+      - name: 严格模式：含未验证项的包必须被拒绝
+        run: |
+          if python3 tools/delivery_check.py check --package templates/example-pilot --strict --quiet; then
+            echo "::error::严格模式应当拒绝含 NOT_VERIFIED 的交付包"
+            exit 1
+          fi
+          echo "严格模式正确拒绝（样例包含未验证项 AC-04）"
+
+      - name: 单元测试（含「缺证据必须失败」负控）
+        run: python3 -m unittest discover -s tests -v
+
+      - name: 测试不得污染工作树
+        run: git diff --exit-code
+
+      - name: 上传校验报告
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: delivery-report-py${{ matrix.python }}
+          path: reports/
+          if-no-files-found: ignore

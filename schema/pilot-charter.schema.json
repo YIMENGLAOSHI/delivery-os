@@ -1,0 +1,239 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/yimeng2026/delivery-os/blob/main/schema/pilot-charter.schema.json",
+  "title": "Pilot charter（需求确认 / 预注册）",
+  "description": "试点章程：在产生任何结果之前固定场景、范围、输入输出、验收标准（含要求的证据等级）、周期、成本假设、风险、退出条件与回滚条件。判据一经冻结，结果与之不符时只能新开变更记录，不得改本文件迁就结果。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "schema_version",
+    "id",
+    "package_id",
+    "title",
+    "example",
+    "status",
+    "scenario",
+    "scope",
+    "inputs",
+    "outputs",
+    "acceptance_criteria",
+    "schedule",
+    "cost_assumptions",
+    "risks",
+    "exit_conditions",
+    "rollback_conditions",
+    "not_verified",
+    "roles",
+    "change_rule",
+    "boundaries"
+  ],
+  "properties": {
+    "$schema": { "type": "string", "pattern": "^[^\\s]*pilot-charter\\.schema\\.json$" },
+    "schema_version": { "const": "1.0.0" },
+    "id": { "$ref": "common.defs.json#/$defs/id" },
+    "package_id": { "$ref": "common.defs.json#/$defs/id" },
+    "title": { "type": "string", "minLength": 4 },
+    "example": { "type": "boolean" },
+    "example_note": { "type": "string", "minLength": 4 },
+    "status": {
+      "type": "string",
+      "enum": ["draft", "frozen"],
+      "description": "draft=判据仍在改；frozen=判据已冻结（delivered 状态要求 frozen）。"
+    },
+    "scenario": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["summary", "client", "contract_ref"],
+      "properties": {
+        "summary": { "type": "string", "minLength": 8 },
+        "site": { "type": ["string", "null"] },
+        "client": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "required": ["name", "kind"],
+          "properties": {
+            "name": { "type": "string", "minLength": 2 },
+            "kind": { "type": "string", "enum": ["internal", "external"] },
+            "confirmed_by": { "type": "string" }
+          },
+          "description": "需求方。样例包必须为 null；真实试点须由需求方确认后填写，本仓不代填、不臆造。"
+        },
+        "contract_ref": {
+          "type": ["string", "null"],
+          "description": "合同或工单引用。样例包必须为 null；本仓不登记合同编号与金额。"
+        },
+        "client_note": { "type": ["string", "null"] }
+      }
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["in_scope", "out_of_scope"],
+      "properties": {
+        "in_scope": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 2 } },
+        "out_of_scope": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 2 } }
+      }
+    },
+    "inputs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "description", "source"],
+        "properties": {
+          "id": { "$ref": "common.defs.json#/$defs/id" },
+          "description": { "type": "string", "minLength": 4 },
+          "source": { "type": "string", "minLength": 2 },
+          "sha256": { "$ref": "common.defs.json#/$defs/sha256" }
+        }
+      }
+    },
+    "outputs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "description", "criterion_refs"],
+        "properties": {
+          "id": { "$ref": "common.defs.json#/$defs/id" },
+          "description": { "type": "string", "minLength": 4 },
+          "criterion_refs": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "$ref": "common.defs.json#/$defs/id" }
+          }
+        }
+      }
+    },
+    "acceptance_criteria": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "statement", "measure", "required_level", "owner"],
+        "properties": {
+          "id": { "$ref": "common.defs.json#/$defs/id" },
+          "statement": { "type": "string", "minLength": 4, "description": "验收标准：可判真假的陈述。" },
+          "measure": { "type": "string", "minLength": 4, "description": "怎么量：由谁、用哪条命令或哪份记录判定。" },
+          "required_level": { "$ref": "common.defs.json#/$defs/evidence_level" },
+          "owner": { "$ref": "common.defs.json#/$defs/owner" },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "schedule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["planned_start", "planned_end", "cadence", "assumptions"],
+      "properties": {
+        "planned_start": { "$ref": "common.defs.json#/$defs/date" },
+        "planned_end": { "$ref": "common.defs.json#/$defs/date" },
+        "cadence": { "type": "string", "minLength": 2 },
+        "assumptions": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 2 } }
+      }
+    },
+    "cost_assumptions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["item", "unit", "quantity", "basis", "assumptions"],
+        "properties": {
+          "item": { "type": "string", "minLength": 2 },
+          "unit": {
+            "type": "string",
+            "enum": ["person_day", "week", "compute_hour", "storage_gb_month", "unitless"],
+            "description": "只登记投入口径，不登记货币单位；本仓不报报价、合同金额或收益。"
+          },
+          "quantity": { "type": "number", "minimum": 0 },
+          "basis": { "type": "string", "minLength": 4, "description": "数字来源：估算依据或实测记录。" },
+          "assumptions": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 2 } }
+        }
+      }
+    },
+    "risks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "description", "mitigation", "owner"],
+        "properties": {
+          "id": { "$ref": "common.defs.json#/$defs/id" },
+          "description": { "type": "string", "minLength": 4 },
+          "likelihood": { "type": "string", "enum": ["low", "medium", "high", "unknown"] },
+          "impact": { "type": "string", "enum": ["low", "medium", "high", "unknown"] },
+          "mitigation": { "type": "string", "minLength": 4 },
+          "owner": { "$ref": "common.defs.json#/$defs/owner" }
+        }
+      }
+    },
+    "exit_conditions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "condition", "action"],
+        "properties": {
+          "id": { "$ref": "common.defs.json#/$defs/id" },
+          "condition": { "type": "string", "minLength": 4 },
+          "action": { "type": "string", "minLength": 4 },
+          "owner": { "$ref": "common.defs.json#/$defs/owner" }
+        }
+      }
+    },
+    "rollback_conditions": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "common.defs.json#/$defs/rollback_condition" }
+    },
+    "not_verified": {
+      "type": "array",
+      "items": { "$ref": "common.defs.json#/$defs/not_verified_entry" },
+      "description": "需求确认阶段就已知的未验证项；必须一路带到交接，不得在交接时消失。"
+    },
+    "roles": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["role", "name", "responsibility"],
+        "properties": {
+          "role": { "type": "string", "minLength": 2 },
+          "name": { "type": "string", "minLength": 2 },
+          "responsibility": { "type": "string", "minLength": 4 }
+        }
+      }
+    },
+    "change_rule": { "type": "string", "minLength": 8 },
+    "change_refs": {
+      "type": "array",
+      "items": { "$ref": "common.defs.json#/$defs/id" },
+      "description": "改动过本文件判据的变更记录编号（change-log 条目 id）。"
+    },
+    "boundaries": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 4 } }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "example": { "const": true } }, "required": ["example"] },
+      "then": {
+        "required": ["example_note"],
+        "properties": {
+          "scenario": {
+            "properties": {
+              "client": { "type": "null" },
+              "contract_ref": { "type": "null" }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

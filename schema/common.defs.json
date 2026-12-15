@@ -1,0 +1,182 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/yimeng2026/delivery-os/blob/main/schema/common.defs.json",
+  "title": "delivery-os shared definitions",
+  "description": "五个阶段文档（pilot charter / milestone / acceptance record / change log / handover）与交付包清单共用的定义。证据等级沿用 evidence-schema 的五级量表（generated < executed < machine_checked < numerically_reproduced < externally_validated），只约束「最多允许声称什么」，不判断结论真伪。",
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{1,63}$",
+      "description": "跨文档可引用的稳定标识（2–64 字符，字母数字开头）。"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "文件内容的 SHA-256（十六进制小写）。"
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "relpath": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!.*(?:^|/)\\.\\.(?:/|$))(?!/)(?!.*\\\\)[^\\u0000]+$",
+      "description": "交付包内的相对路径：不得为绝对路径、不得含 .. 段、不得含反斜杠。"
+    },
+    "evidence_level": {
+      "type": "string",
+      "enum": [
+        "generated",
+        "executed",
+        "machine_checked",
+        "numerically_reproduced",
+        "externally_validated"
+      ],
+      "description": "证据等级（升序）。等级只描述「这条记录最多允许声称什么」，不描述结论是否正确。"
+    },
+    "package_status": {
+      "type": "string",
+      "enum": ["concept", "pilot", "delivered"],
+      "description": "交付包状态：concept=设想（只有设计，无执行证据）；pilot=试点中（有执行证据但未全部验收）；delivered=已交付（全部验收项 pass、有签字、回执可复算）。"
+    },
+    "item_status": {
+      "type": "string",
+      "enum": ["pass", "fail", "not_verified"],
+      "description": "验收项状态。not_verified 必须写明原因与解除条件，且不得声称证据等级。"
+    },
+    "owner": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["role", "name"],
+      "properties": {
+        "role": { "type": "string", "minLength": 2 },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "description": "责任人。样例包中一律使用角色占位，不写真实人名或联系方式。"
+        }
+      }
+    },
+    "rollback_condition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["trigger", "action", "owner"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "trigger": { "type": "string", "minLength": 4, "description": "触发回滚的客观条件。" },
+        "action": { "type": "string", "minLength": 4, "description": "回滚动作：撤回什么、恢复到哪个版本、谁执行。" },
+        "owner": { "$ref": "#/$defs/owner" }
+      }
+    },
+    "not_verified_entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "item", "reason", "needed_to_verify", "owner"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "ref": {
+          "type": ["string", "null"],
+          "description": "关联的判据 / 验收项 / 证据编号；没有关联对象时为 null。"
+        },
+        "item": { "type": "string", "minLength": 4, "description": "未验证的对象。" },
+        "reason": { "type": "string", "minLength": 4, "description": "为什么没验证（缺什么环境 / 缺什么证据 / 超出范围）。" },
+        "needed_to_verify": { "type": "string", "minLength": 4, "description": "补什么才能升级；补不到就保持未验证。" },
+        "owner": { "$ref": "#/$defs/owner" }
+      }
+    },
+    "produced_by": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tool", "version", "command", "environment"],
+      "properties": {
+        "tool": { "type": "string", "minLength": 2 },
+        "version": { "type": "string", "minLength": 1 },
+        "command": { "type": "string", "minLength": 4 },
+        "environment": { "type": "string", "minLength": 2 },
+        "exit_code": { "type": "integer" }
+      },
+      "description": "executed 及以上等级必填：工具真实运行过，且命令、版本、环境可复查。"
+    },
+    "machine_check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["receipt_path", "receipt_sha256", "attestation"],
+      "properties": {
+        "receipt_path": { "$ref": "#/$defs/relpath" },
+        "receipt_sha256": { "$ref": "#/$defs/sha256" },
+        "attestation": {
+          "type": "string",
+          "enum": ["machine_receipt", "external_attestation", "self_computed_example"]
+        },
+        "attested": { "type": "boolean" }
+      },
+      "description": "machine_checked 及以上等级必填：回执文件必须在交付包内，哈希可核，回执自带可重算的 core_sha256。attestation=self_computed_example 时必须标 mock=true，且等级上限为 executed。"
+    },
+    "reproduction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["input_path", "input_sha256", "output_sha256", "tolerance", "deterministic", "command"],
+      "properties": {
+        "input_path": { "$ref": "#/$defs/relpath" },
+        "input_sha256": { "$ref": "#/$defs/sha256" },
+        "output_path": { "$ref": "#/$defs/relpath" },
+        "output_sha256": { "$ref": "#/$defs/sha256" },
+        "script_path": { "$ref": "#/$defs/relpath" },
+        "script_sha256": { "$ref": "#/$defs/sha256" },
+        "tolerance": { "type": "string", "minLength": 2, "description": "比较规则或容差；看到结果后不得调整。" },
+        "deterministic": { "type": "boolean" },
+        "command": { "type": "string", "minLength": 4 },
+        "seed": { "type": ["string", "integer", "null"] }
+      },
+      "description": "numerically_reproduced 及以上等级必填：输入/输出（/脚本）哈希必须与包内文件一致，deterministic 必须为 true。"
+    },
+    "external_validation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["party", "independent", "reference", "validated_at"],
+      "properties": {
+        "party": { "type": "string", "minLength": 2 },
+        "independent": { "type": "boolean" },
+        "reference": { "type": "string", "minLength": 4, "description": "可定位的外部来源（DOI / URL / 报告标识）。" },
+        "validated_at": { "$ref": "#/$defs/date" },
+        "scope_note": { "type": "string" }
+      },
+      "description": "externally_validated 等级必填：independent=false 时等级上限为 numerically_reproduced。"
+    },
+    "evidence_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "path", "sha256", "bytes", "level"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "kind": { "type": "string", "enum": ["artifact", "log", "receipt", "record"] },
+        "path": { "$ref": "#/$defs/relpath" },
+        "sha256": { "$ref": "#/$defs/sha256" },
+        "bytes": { "type": "integer", "minimum": 0 },
+        "level": { "$ref": "#/$defs/evidence_level" },
+        "mock": { "type": "boolean", "default": false },
+        "example": { "type": "boolean" },
+        "produced_by": { "$ref": "#/$defs/produced_by" },
+        "machine_check": { "$ref": "#/$defs/machine_check" },
+        "reproduction": { "$ref": "#/$defs/reproduction" },
+        "external_validation": { "$ref": "#/$defs/external_validation" },
+        "note": { "type": "string" }
+      },
+      "description": "一条证据 = 包内一个可定位、可哈希的文件 + 它自称支持的等级。等级门槛由 tools/delivery_check.py 逐级核验，越级即 FAIL。"
+    },
+    "signoff": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["role", "name", "signed_at", "statement"],
+      "properties": {
+        "role": { "type": "string", "minLength": 2 },
+        "name": { "type": "string", "minLength": 2 },
+        "signed_at": { "$ref": "#/$defs/date" },
+        "statement": { "type": "string", "minLength": 4 },
+        "example": { "type": "boolean" }
+      }
+    }
+  }
+}

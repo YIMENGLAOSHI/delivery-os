@@ -1,0 +1,98 @@
+{
+  "acceptance_id": "ACCEPT-EXAMPLE-0001",
+  "charter_id": "CHARTER-EXAMPLE-0001",
+  "core_sha256": "3317b8e799b418e00ebf81731014202219ee58ea3fad4970e032daefab2d9c43",
+  "counts": {
+    "fail": 0,
+    "not_verified": 1,
+    "pass": 3
+  },
+  "criteria": [
+    {
+      "claimed_level": "machine_checked",
+      "criterion_id": "AC-01",
+      "evidence": [
+        {
+          "id": "E-001",
+          "level": "machine_checked",
+          "path": "evidence/E-001-validator-selftest.log",
+          "sha256": "f7bd4d507e8de7b4cf39e6070c4dc55aabd882c828a84e2882d479dd9486663a"
+        }
+      ],
+      "item_id": "AI-01",
+      "required_level": "machine_checked",
+      "status": "pass",
+      "supported_level": "machine_checked"
+    },
+    {
+      "claimed_level": "numerically_reproduced",
+      "criterion_id": "AC-02",
+      "evidence": [
+        {
+          "id": "E-003",
+          "level": "generated",
+          "path": "evidence/E-003-raw-input.csv",
+          "sha256": "25548c2c63b3134aed5f71dd6a7ad8eda48762898dbb69ad56e2e18c0a40cc9a"
+        },
+        {
+          "id": "E-004",
+          "level": "numerically_reproduced",
+          "path": "evidence/E-004-snapshot.csv",
+          "sha256": "ad5efd6ee5e92a11dc5cf13a3857b89f1230125209a1963e469c0b6addc438c5"
+        }
+      ],
+      "item_id": "AI-02",
+      "required_level": "numerically_reproduced",
+      "status": "pass",
+      "supported_level": "numerically_reproduced"
+    },
+    {
+      "claimed_level": "numerically_reproduced",
+      "criterion_id": "AC-03",
+      "evidence": [
+        {
+          "id": "E-005",
+          "level": "numerically_reproduced",
+          "path": "evidence/E-005-metrics.csv",
+          "sha256": "4622576bfc8a4514c925b44f3cec2aa9a1ee06aae88de6de14f3324434d4119b"
+        },
+        {
+          "id": "E-006",
+          "level": "executed",
+          "path": "evidence/E-006-rerun.log",
+          "sha256": "1019270c1cd5e9093e2231649ac2cf5173bcdaaed676d2cb641aea783ddf6f06"
+        }
+      ],
+      "item_id": "AI-03",
+      "required_level": "numerically_reproduced",
+      "status": "pass",
+      "supported_level": "numerically_reproduced"
+    },
+    {
+      "claimed_level": null,
+      "criterion_id": "AC-04",
+      "evidence": [],
+      "item_id": "AI-04",
+      "required_level": "externally_validated",
+      "status": "not_verified",
+      "supported_level": null
+    }
+  ],
+  "not_verified": [
+    "AI-04"
+  ],
+  "package_id": "EXAMPLE-PILOT-0001",
+  "receipt_id": "acceptance",
+  "schema_sha256": {
+    "acceptance-record.schema.json": "db5ee4b551307657634772c2a922d42913c42b59babe67e8a0c1b26b1994017c",
+    "change-log.schema.json": "31b37f35f761fd5f288f0232f7c5be06bf9eb31a440a98cf4c1761bc12130b20",
+    "common.defs.json": "576d10e019e5bf641aedd6dc8a4fd9c1034cfa2a4a6dadb62935be1a8fc22a4c",
+    "handover.schema.json": "4a062cff8fe4000498bad9800d009727d26483112aa600bc1a25d04fad3f6719",
+    "milestone.schema.json": "fc28bdab2321fd66bdafd4f76507a4bfbb82e85e080c541184300d75c20440a4",
+    "package-manifest.schema.json": "7b24a2d8ba74add4bf7e42f43b4d2553674fc75854ae2c65cf8a73c917115307",
+    "pilot-charter.schema.json": "ae994f68e637dc9d2f239bbdfad8bd3e22fc477ee2c9a7679720ff8b49dfd97d"
+  },
+  "status": "pilot",
+  "tool": "delivery_check",
+  "tool_version": "1.0.0"
+}

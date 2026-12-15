@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/yimeng2026/delivery-os/blob/main/schema/acceptance-record.schema.json",
+  "title": "Acceptance record（验收记录）",
+  "description": "逐条验收项的结论与证据。pass 必须有证据且证据等级达到判据要求；not_verified 必须写明原因与解除条件、不得声称等级；fail 必须写明失败说明。包级 claimed_level 只有 delivered 状态才允许非空。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "schema_version",
+    "id",
+    "package_id",
+    "charter_ref",
+    "example",
+    "status",
+    "claimed_level",
+    "items",
+    "signoff"
+  ],
+  "properties": {
+    "$schema": { "type": "string", "pattern": "^[^\\s]*acceptance-record\\.schema\\.json$" },
+    "schema_version": { "const": "1.0.0" },
+    "id": { "$ref": "common.defs.json#/$defs/id" },
+    "package_id": { "$ref": "common.defs.json#/$defs/id" },
+    "charter_ref": { "$ref": "common.defs.json#/$defs/id" },
+    "example": { "type": "boolean" },
+    "example_note": { "type": "string", "minLength": 4 },
+    "status": { "$ref": "common.defs.json#/$defs/package_status" },
+    "claimed_level": {
+      "oneOf": [
+        { "$ref": "common.defs.json#/$defs/evidence_level" },
+        { "type": "null" }
+      ],
+      "description": "包级可声称的证据等级：delivered 时必填且不得高于最弱验收项；其余状态必须为 null。"
+    },
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "criterion_ref",
+          "statement",
+          "measure",
+          "required_level",
+          "status",
+          "owner",
+          "rollback_condition"
+        ],
+        "properties": {
+          "id": { "$ref": "common.defs.json#/$defs/id" },
+          "criterion_ref": { "$ref": "common.defs.json#/$defs/id" },
+          "milestone_ref": { "$ref": "common.defs.json#/$defs/id" },
+          "statement": { "type": "string", "minLength": 4 },
+          "measure": { "type": "string", "minLength": 4 },
+          "required_level": { "$ref": "common.defs.json#/$defs/evidence_level" },
+          "status": { "$ref": "common.defs.json#/$defs/item_status" },
+          "claimed_level": {
+            "oneOf": [
+              { "$ref": "common.defs.json#/$defs/evidence_level" },
+              { "type": "null" }
+            ]
+          },
+          "evidence": {
+            "type": "array",
+            "items": { "$ref": "common.defs.json#/$defs/evidence_ref" }
+          },
+          "owner": { "$ref": "common.defs.json#/$defs/owner" },
+          "reviewer": { "$ref": "common.defs.json#/$defs/owner" },
+          "decided_at": { "$ref": "common.defs.json#/$defs/date" },
+          "rollback_condition": { "$ref": "common.defs.json#/$defs/rollback_condition" },
+          "not_verified": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["reason", "needed_to_verify", "owner"],
+            "properties": {
+              "reason": { "type": "string", "minLength": 4 },
+              "needed_to_verify": { "type": "string", "minLength": 4 },
+              "owner": { "$ref": "common.defs.json#/$defs/owner" }
+            }
+          },
+          "failure_note": { "type": "string", "minLength": 4 },
+          "notes": { "type": "string" }
+        },
+        "allOf": [
+          {
+            "if": { "properties": { "status": { "const": "not_verified" } }, "required": ["status"] },
+            "then": { "required": ["not_verified"] },
+            "else": { "not": { "required": ["not_verified"] } }
+          },
+          {
+            "if": { "properties": { "status": { "const": "fail" } }, "required": ["status"] },
+            "then": { "required": ["failure_note"] }
+          }
+        ]
+      }
+    },
+    "signoff": {
+      "type": "array",
+      "items": { "$ref": "common.defs.json#/$defs/signoff" },
+      "description": "验收签字。delivered 状态至少一条。"
+    },
+    "notes": { "type": "string" }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "example": { "const": true } }, "required": ["example"] },
+      "then": { "required": ["example_note"] }
+    }
+  ]
+}

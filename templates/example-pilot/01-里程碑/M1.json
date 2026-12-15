@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schema/milestone.schema.json",
+  "schema_version": "1.0.0",
+  "id": "M1",
+  "charter_ref": "CHARTER-EXAMPLE-0001",
+  "title": "需求确认冻结与交付包骨架",
+  "example": true,
+  "example_note": "虚构样例：日期与角色为演示用途。",
+  "objective": "冻结判据，搭出可校验的交付包骨架（清单 + 回执 + 报告），让 AC-01 有机器回执可核。",
+  "deliverables": [
+    "00-需求确认/pilot-charter.json（判据冻结）",
+    "交付包清单 package.json 与两份回执",
+    "校验报告 reports/example-pilot.report.md"
+  ],
+  "acceptance_refs": [
+    { "criterion_ref": "AC-01", "required_level": "machine_checked" }
+  ],
+  "owner": { "role": "交付负责人", "name": "（示例角色）交付负责人" },
+  "status": "done",
+  "planned_start": "2026-01-05",
+  "planned_end": "2026-01-12",
+  "actual_start": "2026-01-05",
+  "actual_end": "2026-01-12",
+  "depends_on": [],
+  "change_refs": ["CL-001"],
+  "rollback_condition": {
+    "trigger": "判据被改动但没有对应变更记录，或清单与重算结果不一致",
+    "action": "撤回本里程碑产物，恢复到上一封存版本并新开变更记录",
+    "owner": { "role": "交付负责人", "name": "（示例角色）交付负责人" }
+  },
+  "notes": "判据冻结后才允许产生结果；本里程碑不产生业务结论。"
+}

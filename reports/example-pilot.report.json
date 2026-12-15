@@ -1,0 +1,399 @@
+{
+  "checks": [
+    {
+      "detail": "charter / milestone / acceptance / change-log / handover 均存在",
+      "group": "package",
+      "id": "PKG-STAGES",
+      "status": "PASS",
+      "title": "五类阶段文档齐全"
+    },
+    {
+      "detail": "清单与重算结果逐字段一致",
+      "group": "package",
+      "id": "PKG-MANIFEST",
+      "status": "PASS",
+      "title": "交付包清单存在、通过 schema 且与重算一致"
+    },
+    {
+      "detail": "全部文件哈希一致",
+      "group": "package",
+      "id": "PKG-FILES",
+      "status": "PASS",
+      "title": "清单登记的文件全部存在且哈希/字节数一致"
+    },
+    {
+      "detail": "包内文件全部登记在清单里",
+      "group": "package",
+      "id": "PKG-UNLISTED",
+      "status": "PASS",
+      "title": "包内没有未登记的文件"
+    },
+    {
+      "detail": "acceptance.receipt.json 与 package.receipt.json 均存在",
+      "group": "package",
+      "id": "PKG-RECEIPTS",
+      "status": "PASS",
+      "title": "两份回执（验收 / 交付包）存在"
+    },
+    {
+      "detail": "符合 pilot-charter.schema.json",
+      "group": "schema",
+      "id": "SCH:00-需求确认/pilot-charter.json",
+      "status": "PASS",
+      "title": "文档结构校验：00-需求确认/pilot-charter.json"
+    },
+    {
+      "detail": "符合 milestone.schema.json",
+      "group": "schema",
+      "id": "SCH:01-里程碑/M1.json",
+      "status": "PASS",
+      "title": "文档结构校验：01-里程碑/M1.json"
+    },
+    {
+      "detail": "符合 milestone.schema.json",
+      "group": "schema",
+      "id": "SCH:01-里程碑/M2.json",
+      "status": "PASS",
+      "title": "文档结构校验：01-里程碑/M2.json"
+    },
+    {
+      "detail": "符合 milestone.schema.json",
+      "group": "schema",
+      "id": "SCH:01-里程碑/M3.json",
+      "status": "PASS",
+      "title": "文档结构校验：01-里程碑/M3.json"
+    },
+    {
+      "detail": "符合 acceptance-record.schema.json",
+      "group": "schema",
+      "id": "SCH:02-验收/acceptance-record.json",
+      "status": "PASS",
+      "title": "文档结构校验：02-验收/acceptance-record.json"
+    },
+    {
+      "detail": "符合 change-log.schema.json",
+      "group": "schema",
+      "id": "SCH:03-变更/change-log.json",
+      "status": "PASS",
+      "title": "文档结构校验：03-变更/change-log.json"
+    },
+    {
+      "detail": "符合 handover.schema.json",
+      "group": "schema",
+      "id": "SCH:04-交接/handover.json",
+      "status": "PASS",
+      "title": "文档结构校验：04-交接/handover.json"
+    },
+    {
+      "detail": "跨文档标识一致",
+      "group": "crossref",
+      "id": "XREF-IDS",
+      "status": "PASS",
+      "title": "package_id / charter_ref / acceptance_ref 跨文档一致"
+    },
+    {
+      "detail": "4 条判据全部有验收项",
+      "group": "crossref",
+      "id": "XREF-CRITERIA",
+      "status": "PASS",
+      "title": "需求确认的每条验收标准都有验收结论"
+    },
+    {
+      "detail": "3 个里程碑引用全部可解析",
+      "group": "crossref",
+      "id": "XREF-MILESTONES",
+      "status": "PASS",
+      "title": "里程碑与判据、验收项互相可解析"
+    },
+    {
+      "detail": "变更记录顺序与引用一致",
+      "group": "crossref",
+      "id": "XREF-CHANGELOG",
+      "status": "PASS",
+      "title": "变更记录只追加、引用可解析、改判据必须回指 charter"
+    },
+    {
+      "detail": "交接覆盖完整",
+      "group": "crossref",
+      "id": "XREF-HANDOVER",
+      "status": "PASS",
+      "title": "交接记录覆盖全部验收项与未回滚的里程碑"
+    },
+    {
+      "detail": "1 条证据全部可核",
+      "group": "acceptance",
+      "id": "ACC:AI-01:EVIDENCE",
+      "status": "PASS",
+      "title": "验收项 AI-01 的证据完整（存在 + 哈希一致）"
+    },
+    {
+      "detail": "证据支持 machine_checked，声称 machine_checked，判据要求 machine_checked",
+      "group": "acceptance",
+      "id": "ACC:AI-01:LEVEL",
+      "status": "PASS",
+      "title": "验收项 AI-01 的证据等级门槛与越级检查"
+    },
+    {
+      "detail": "状态 pass",
+      "group": "acceptance",
+      "id": "ACC:AI-01:STATUS",
+      "status": "PASS",
+      "title": "验收项 AI-01 的状态要件"
+    },
+    {
+      "detail": "2 条证据全部可核",
+      "group": "acceptance",
+      "id": "ACC:AI-02:EVIDENCE",
+      "status": "PASS",
+      "title": "验收项 AI-02 的证据完整（存在 + 哈希一致）"
+    },
+    {
+      "detail": "证据支持 numerically_reproduced，声称 numerically_reproduced，判据要求 numerically_reproduced",
+      "group": "acceptance",
+      "id": "ACC:AI-02:LEVEL",
+      "status": "PASS",
+      "title": "验收项 AI-02 的证据等级门槛与越级检查"
+    },
+    {
+      "detail": "状态 pass",
+      "group": "acceptance",
+      "id": "ACC:AI-02:STATUS",
+      "status": "PASS",
+      "title": "验收项 AI-02 的状态要件"
+    },
+    {
+      "detail": "2 条证据全部可核",
+      "group": "acceptance",
+      "id": "ACC:AI-03:EVIDENCE",
+      "status": "PASS",
+      "title": "验收项 AI-03 的证据完整（存在 + 哈希一致）"
+    },
+    {
+      "detail": "证据支持 numerically_reproduced，声称 numerically_reproduced，判据要求 numerically_reproduced",
+      "group": "acceptance",
+      "id": "ACC:AI-03:LEVEL",
+      "status": "PASS",
+      "title": "验收项 AI-03 的证据等级门槛与越级检查"
+    },
+    {
+      "detail": "状态 pass",
+      "group": "acceptance",
+      "id": "ACC:AI-03:STATUS",
+      "status": "PASS",
+      "title": "验收项 AI-03 的状态要件"
+    },
+    {
+      "detail": "0 条证据全部可核",
+      "group": "acceptance",
+      "id": "ACC:AI-04:EVIDENCE",
+      "status": "PASS",
+      "title": "验收项 AI-04 的证据完整（存在 + 哈希一致）"
+    },
+    {
+      "detail": "证据支持 None，声称 None，判据要求 externally_validated",
+      "group": "acceptance",
+      "id": "ACC:AI-04:LEVEL",
+      "status": "PASS",
+      "title": "验收项 AI-04 的证据等级门槛与越级检查"
+    },
+    {
+      "detail": "未验证：试点周期内未取得独立于交付方的第三方复算记录",
+      "group": "acceptance",
+      "id": "ACC:AI-04:STATUS",
+      "status": "NOT_VERIFIED",
+      "title": "验收项 AI-04 的状态要件"
+    },
+    {
+      "detail": "证据全部被引用",
+      "group": "acceptance",
+      "id": "PKG-ORPHAN-EVIDENCE",
+      "status": "PASS",
+      "title": "evidence/ 下没有未被任何验收项引用的文件"
+    },
+    {
+      "detail": "状态 pilot，包级声称 None",
+      "group": "level",
+      "id": "LVL-PACKAGE-CLAIM",
+      "status": "PASS",
+      "title": "包级声称等级不高于最弱验收项"
+    },
+    {
+      "detail": "未标 delivered，无需门槛",
+      "group": "level",
+      "id": "LVL-DELIVERED-GATE",
+      "status": "PASS",
+      "title": "delivered 状态的门槛（全部 pass + 冻结 + 签字）"
+    },
+    {
+      "detail": "交接等级与验收记录一致",
+      "group": "level",
+      "id": "LVL-HANDOVER-CARRIED",
+      "status": "PASS",
+      "title": "交接带走的等级与验收记录逐项一致（不得在交接时升级）"
+    },
+    {
+      "detail": "回执哈希可重算",
+      "group": "receipt",
+      "id": "RCPT-ACCEPTANCE-HASH",
+      "status": "PASS",
+      "title": "验收回执 core_sha256 可重算（防篡改）"
+    },
+    {
+      "detail": "回执与包内文档、证据、schema 版本一致",
+      "group": "receipt",
+      "id": "RCPT-ACCEPTANCE-DRIFT",
+      "status": "PASS",
+      "title": "验收回执与包内现状一致（无漂移）"
+    },
+    {
+      "detail": "回执哈希可重算",
+      "group": "receipt",
+      "id": "RCPT-PACKAGE-HASH",
+      "status": "PASS",
+      "title": "交付包回执 core_sha256 可重算（防篡改）"
+    },
+    {
+      "detail": "交付包回执与清单哈希、验收回执哈希一致",
+      "group": "receipt",
+      "id": "RCPT-PACKAGE-DRIFT",
+      "status": "PASS",
+      "title": "交付包回执与清单、验收回执一致（无漂移）"
+    },
+    {
+      "detail": "1 份机器回执全部可重算",
+      "group": "receipt",
+      "id": "RCPT-EVIDENCE",
+      "status": "PASS",
+      "title": "证据引用的机器回执可重算"
+    },
+    {
+      "detail": "样例标记齐全",
+      "group": "boundary",
+      "id": "BND-EXAMPLE",
+      "status": "PASS",
+      "title": "样例包边界（example 标记齐全、无客户/合同、不得标已交付）"
+    },
+    {
+      "detail": "2 条未验证项全部登记并移交",
+      "group": "boundary",
+      "id": "BND-NOT-VERIFIED",
+      "status": "PASS",
+      "title": "未验证项在 charter / 验收 / 交接 / 清单四处一致"
+    },
+    {
+      "detail": "试点周期内未取得独立于交付方的第三方复算记录｜解除条件：独立方复算记录（party + reference + validated_at + 覆盖范围）",
+      "group": "boundary",
+      "id": "NV:AI-04",
+      "status": "NOT_VERIFIED",
+      "title": "未验证项 AI-04（acceptance）"
+    },
+    {
+      "detail": "样例包不含独立方证据；试点周期内未取得｜解除条件：独立方复算记录（party + reference + validated_at + 覆盖范围）",
+      "group": "boundary",
+      "id": "NV:NV-01",
+      "status": "NOT_VERIFIED",
+      "title": "未验证项 NV-01（charter）"
+    }
+  ],
+  "levels": {
+    "items": [
+      {
+        "claimed_level": "machine_checked",
+        "criterion_id": "AC-01",
+        "item_id": "AI-01",
+        "required_level": "machine_checked",
+        "status": "pass",
+        "supported_level": "machine_checked"
+      },
+      {
+        "claimed_level": "numerically_reproduced",
+        "criterion_id": "AC-02",
+        "item_id": "AI-02",
+        "required_level": "numerically_reproduced",
+        "status": "pass",
+        "supported_level": "numerically_reproduced"
+      },
+      {
+        "claimed_level": "numerically_reproduced",
+        "criterion_id": "AC-03",
+        "item_id": "AI-03",
+        "required_level": "numerically_reproduced",
+        "status": "pass",
+        "supported_level": "numerically_reproduced"
+      },
+      {
+        "claimed_level": null,
+        "criterion_id": "AC-04",
+        "item_id": "AI-04",
+        "required_level": "externally_validated",
+        "status": "not_verified",
+        "supported_level": null
+      }
+    ],
+    "package_claimed_level": null
+  },
+  "not_verified": [
+    {
+      "needed_to_verify": "独立方复算记录（party + reference + validated_at + 覆盖范围）",
+      "owner": {
+        "name": "（示例角色）验收负责人",
+        "role": "验收负责人"
+      },
+      "reason": "样例包不含独立方证据；试点周期内未取得",
+      "ref": "NV-01",
+      "source": "charter"
+    },
+    {
+      "needed_to_verify": "独立方复算记录（party + reference + validated_at + 覆盖范围）",
+      "owner": {
+        "name": "（示例角色）验收负责人",
+        "role": "验收负责人"
+      },
+      "reason": "试点周期内未取得独立于交付方的第三方复算记录",
+      "ref": "AI-04",
+      "source": "acceptance"
+    },
+    {
+      "needed_to_verify": "独立方复算记录（party + reference + validated_at + 覆盖范围）",
+      "owner": {
+        "name": "（示例角色）验收负责人",
+        "role": "验收负责人"
+      },
+      "reason": "试点周期内未取得独立于交付方的第三方复算记录",
+      "ref": "AI-04",
+      "source": "handover"
+    },
+    {
+      "needed_to_verify": "独立方复算记录（party + reference + validated_at + 覆盖范围）",
+      "owner": {
+        "name": "（示例角色）验收负责人",
+        "role": "验收负责人"
+      },
+      "reason": "需求确认阶段即已登记：样例包不含独立方证据",
+      "ref": "NV-01",
+      "source": "handover"
+    }
+  ],
+  "package": {
+    "example": true,
+    "id": "EXAMPLE-PILOT-0001",
+    "name": "example-pilot",
+    "path": "templates/example-pilot",
+    "status": "pilot",
+    "title": "（虚构）样例试点：把可复算回执做成可验收的交付包"
+  },
+  "receipts": {
+    "acceptance_core_sha256": "3317b8e799b418e00ebf81731014202219ee58ea3fad4970e032daefab2d9c43",
+    "manifest_sha256": "6300c0ae0617c37633e7acc394159e3a675e4f8aada22b0acdaf2c2bab024937",
+    "package_core_sha256": "159c3b923beb487f4d6ec073ada2352797afba8b28bdf84d8117d5d059483026"
+  },
+  "summary": {
+    "FAIL": 0,
+    "NOT_VERIFIED": 3,
+    "PASS": 39,
+    "total": 42,
+    "verdict": "PASS"
+  },
+  "tool": "delivery_check",
+  "tool_version": "1.0.0"
+}

@@ -1,0 +1,4 @@
+model,n_test,mae,rmse,seed
+zero_mean,3,0.750000,0.864581,42
+zero_median,3,0.716667,0.883648,42
+naive_seeded,3,0.756434,0.874295,42

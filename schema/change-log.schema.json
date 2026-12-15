@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/yimeng2026/delivery-os/blob/main/schema/change-log.schema.json",
+  "title": "Change log（追加式变更记录）",
+  "description": "只追加、不改写：seq 严格递增、日期不降。每条变更必须写原因、影响对象、责任人、回滚条件与对证据等级的影响；改动判据的变更必须被 charter.change_refs 回指。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "schema_version",
+    "id",
+    "package_id",
+    "charter_ref",
+    "example",
+    "append_only",
+    "entries"
+  ],
+  "properties": {
+    "$schema": { "type": "string", "pattern": "^[^\\s]*change-log\\.schema\\.json$" },
+    "schema_version": { "const": "1.0.0" },
+    "id": { "$ref": "common.defs.json#/$defs/id" },
+    "package_id": { "$ref": "common.defs.json#/$defs/id" },
+    "charter_ref": { "$ref": "common.defs.json#/$defs/id" },
+    "example": { "type": "boolean" },
+    "example_note": { "type": "string", "minLength": 4 },
+    "append_only": {
+      "const": true,
+      "description": "声明本文件只追加：已写入的条目不得修改或删除，撤销也要新开条目。"
+    },
+    "entries": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "seq",
+          "id",
+          "at",
+          "type",
+          "summary",
+          "reason",
+          "affects",
+          "owner",
+          "rollback_condition",
+          "evidence_level_impact",
+          "status"
+        ],
+        "properties": {
+          "seq": { "type": "integer", "minimum": 1 },
+          "id": { "$ref": "common.defs.json#/$defs/id" },
+          "at": { "$ref": "common.defs.json#/$defs/date" },
+          "type": {
+            "type": "string",
+            "enum": ["scope", "criteria", "schedule", "cost", "risk", "evidence", "status", "handover"]
+          },
+          "summary": { "type": "string", "minLength": 4 },
+          "reason": { "type": "string", "minLength": 4 },
+          "affects": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "$ref": "common.defs.json#/$defs/id" },
+            "description": "受影响对象的编号：判据 / 里程碑 / 验收项 / 证据 / 风险 / 退出条件 / 回滚条件 / 未验证项。"
+          },
+          "not_verified_refs": {
+            "type": "array",
+            "items": { "$ref": "common.defs.json#/$defs/id" },
+            "description": "本变更新增或解除的未验证项编号；evidence_level_impact=downgrade 时必须非空（降级必须点名未验证项）。"
+          },
+          "owner": { "$ref": "common.defs.json#/$defs/owner" },
+          "approver": { "$ref": "common.defs.json#/$defs/owner" },
+          "rollback_condition": { "$ref": "common.defs.json#/$defs/rollback_condition" },
+          "evidence_level_impact": {
+            "type": "string",
+            "enum": ["none", "downgrade", "upgrade"]
+          },
+          "impact_note": { "type": "string", "minLength": 4 },
+          "status": {
+            "type": "string",
+            "enum": ["proposed", "approved", "applied", "reverted"]
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "evidence_level_impact": { "enum": ["downgrade", "upgrade"] }
+              },
+              "required": ["evidence_level_impact"]
+            },
+            "then": { "required": ["impact_note"] }
+          }
+        ]
+      }
+    },
+    "notes": { "type": "string" }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "example": { "const": true } }, "required": ["example"] },
+      "then": { "required": ["example_note"] }
+    }
+  ]
+}

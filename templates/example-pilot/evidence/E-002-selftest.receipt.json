@@ -1,0 +1,10 @@
+{
+  "checks": 7,
+  "core_sha256": "76f7d9cec53ecfa2d39bff262d77ed76efb21657d33fe1e8bfbcebf201a3f616",
+  "example": true,
+  "passed": 7,
+  "receipt_id": "example-selftest",
+  "subject": "delivery_check selftest（样例夹具）",
+  "tool": "delivery_check",
+  "tool_version": "1.0.0"
+}

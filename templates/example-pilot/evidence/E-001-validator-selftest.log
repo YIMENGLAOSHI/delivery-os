@@ -1,0 +1,3 @@
+# 样例夹具：校验器自检日志（虚构，仅演示格式）
+# 真实日志请自行运行：python3 tools/delivery_check.py selftest
+SELFTEST OK schemas=7 levels=5

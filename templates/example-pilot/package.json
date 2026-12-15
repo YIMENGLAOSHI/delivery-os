@@ -1,0 +1,244 @@
+{
+  "$schema": "../../schema/package-manifest.schema.json",
+  "documents": [
+    {
+      "id": "CHARTER-EXAMPLE-0001",
+      "kind": "pilot-charter",
+      "path": "00-需求确认/pilot-charter.json"
+    },
+    {
+      "id": "M1",
+      "kind": "milestone",
+      "path": "01-里程碑/M1.json"
+    },
+    {
+      "id": "M2",
+      "kind": "milestone",
+      "path": "01-里程碑/M2.json"
+    },
+    {
+      "id": "M3",
+      "kind": "milestone",
+      "path": "01-里程碑/M3.json"
+    },
+    {
+      "id": "ACCEPT-EXAMPLE-0001",
+      "kind": "acceptance-record",
+      "path": "02-验收/acceptance-record.json"
+    },
+    {
+      "id": "CHANGELOG-EXAMPLE-0001",
+      "kind": "change-log",
+      "path": "03-变更/change-log.json"
+    },
+    {
+      "id": "HANDOVER-EXAMPLE-0001",
+      "kind": "handover",
+      "path": "04-交接/handover.json"
+    }
+  ],
+  "example": true,
+  "files": [
+    {
+      "bytes": 9192,
+      "kind": "pilot-charter",
+      "path": "00-需求确认/pilot-charter.json",
+      "role": "document",
+      "sha256": "8a40baf1fe0e9cc996fa822ba0215af0f2feb45f3d601081cf961c5b5c57cea5"
+    },
+    {
+      "bytes": 1379,
+      "kind": "milestone",
+      "path": "01-里程碑/M1.json",
+      "role": "document",
+      "sha256": "5cbda47d17c4f6fbc02404ce32fbd6dd8e2afe4b7f5381f8b8e55459e5bbf3fa"
+    },
+    {
+      "bytes": 1368,
+      "kind": "milestone",
+      "path": "01-里程碑/M2.json",
+      "role": "document",
+      "sha256": "a0c218af17ae3430ffb7e5b2cb322fdad411c00cb26e7dc2f745c0ef7681336d"
+    },
+    {
+      "bytes": 1552,
+      "kind": "milestone",
+      "path": "01-里程碑/M3.json",
+      "role": "document",
+      "sha256": "368400a1fe9845e5a9c81ad19ddf7c79de4c0dfc1e41b92351433df4b31157ad"
+    },
+    {
+      "bytes": 10208,
+      "kind": "acceptance-record",
+      "path": "02-验收/acceptance-record.json",
+      "role": "document",
+      "sha256": "3653441bda4d65dcbda3f13445acc47f71b4151006bddd26b22ff815989a805a"
+    },
+    {
+      "bytes": 3247,
+      "kind": "change-log",
+      "path": "03-变更/change-log.json",
+      "role": "document",
+      "sha256": "84c695b75b547b0d290bafdd126d185c863cf22b64fd0710b283c3a3875fff9f"
+    },
+    {
+      "bytes": 4798,
+      "kind": "handover",
+      "path": "04-交接/handover.json",
+      "role": "document",
+      "sha256": "c931f8688194c02c60287efaeb642e0f94413a4ae6d5ee0e6420920dfa273274"
+    },
+    {
+      "bytes": 2743,
+      "kind": null,
+      "path": "README.md",
+      "role": "other",
+      "sha256": "d3af55dbf81e57ee8c996a49a4ff808606fb5c5e7ee676a1ada7b71681e3dd1c"
+    },
+    {
+      "bytes": 173,
+      "kind": null,
+      "path": "evidence/E-001-validator-selftest.log",
+      "role": "evidence",
+      "sha256": "f7bd4d507e8de7b4cf39e6070c4dc55aabd882c828a84e2882d479dd9486663a"
+    },
+    {
+      "bytes": 286,
+      "kind": null,
+      "path": "evidence/E-002-selftest.receipt.json",
+      "role": "evidence",
+      "sha256": "fd5e56868dbb866cb09f2a5ac069ac8b475ddd64030f7aba785699e36ec92d0c"
+    },
+    {
+      "bytes": 129,
+      "kind": null,
+      "path": "evidence/E-003-raw-input.csv",
+      "role": "evidence",
+      "sha256": "25548c2c63b3134aed5f71dd6a7ad8eda48762898dbb69ad56e2e18c0a40cc9a"
+    },
+    {
+      "bytes": 792,
+      "kind": null,
+      "path": "evidence/E-004-snapshot.csv",
+      "role": "evidence",
+      "sha256": "ad5efd6ee5e92a11dc5cf13a3857b89f1230125209a1963e469c0b6addc438c5"
+    },
+    {
+      "bytes": 131,
+      "kind": null,
+      "path": "evidence/E-005-metrics.csv",
+      "role": "evidence",
+      "sha256": "4622576bfc8a4514c925b44f3cec2aa9a1ee06aae88de6de14f3324434d4119b"
+    },
+    {
+      "bytes": 989,
+      "kind": null,
+      "path": "evidence/E-006-rerun.log",
+      "role": "evidence",
+      "sha256": "1019270c1cd5e9093e2231649ac2cf5173bcdaaed676d2cb641aea783ddf6f06"
+    },
+    {
+      "bytes": 2677,
+      "kind": null,
+      "path": "evidence/repro/make_metrics.py",
+      "role": "evidence",
+      "sha256": "833fa2444baebd3cac1aa131d7fc428e48f706cdec98199f603d032e544464d0"
+    },
+    {
+      "bytes": 1441,
+      "kind": null,
+      "path": "evidence/repro/make_snapshot.py",
+      "role": "evidence",
+      "sha256": "5562534c8152af0da0703bf0103d8043c4730fd13c6cf395c3a24f231e28897d"
+    }
+  ],
+  "generated_by": "tools/delivery_check.py seal（脚本生成，禁止手改）",
+  "levels": {
+    "items": [
+      {
+        "claimed_level": "machine_checked",
+        "criterion_id": "AC-01",
+        "item_id": "AI-01",
+        "required_level": "machine_checked",
+        "status": "pass",
+        "supported_level": "machine_checked"
+      },
+      {
+        "claimed_level": "numerically_reproduced",
+        "criterion_id": "AC-02",
+        "item_id": "AI-02",
+        "required_level": "numerically_reproduced",
+        "status": "pass",
+        "supported_level": "numerically_reproduced"
+      },
+      {
+        "claimed_level": "numerically_reproduced",
+        "criterion_id": "AC-03",
+        "item_id": "AI-03",
+        "required_level": "numerically_reproduced",
+        "status": "pass",
+        "supported_level": "numerically_reproduced"
+      },
+      {
+        "claimed_level": null,
+        "criterion_id": "AC-04",
+        "item_id": "AI-04",
+        "required_level": "externally_validated",
+        "status": "not_verified",
+        "supported_level": null
+      }
+    ],
+    "package_claimed_level": null
+  },
+  "not_verified": [
+    {
+      "needed_to_verify": "独立方复算记录（party + reference + validated_at + 覆盖范围）",
+      "owner": {
+        "name": "（示例角色）验收负责人",
+        "role": "验收负责人"
+      },
+      "reason": "样例包不含独立方证据；试点周期内未取得",
+      "ref": "NV-01",
+      "source": "charter"
+    },
+    {
+      "needed_to_verify": "独立方复算记录（party + reference + validated_at + 覆盖范围）",
+      "owner": {
+        "name": "（示例角色）验收负责人",
+        "role": "验收负责人"
+      },
+      "reason": "试点周期内未取得独立于交付方的第三方复算记录",
+      "ref": "AI-04",
+      "source": "acceptance"
+    },
+    {
+      "needed_to_verify": "独立方复算记录（party + reference + validated_at + 覆盖范围）",
+      "owner": {
+        "name": "（示例角色）验收负责人",
+        "role": "验收负责人"
+      },
+      "reason": "试点周期内未取得独立于交付方的第三方复算记录",
+      "ref": "AI-04",
+      "source": "handover"
+    },
+    {
+      "needed_to_verify": "独立方复算记录（party + reference + validated_at + 覆盖范围）",
+      "owner": {
+        "name": "（示例角色）验收负责人",
+        "role": "验收负责人"
+      },
+      "reason": "需求确认阶段即已登记：样例包不含独立方证据",
+      "ref": "NV-01",
+      "source": "handover"
+    }
+  ],
+  "package_id": "EXAMPLE-PILOT-0001",
+  "schema": "delivery-os.package/1",
+  "status": "pilot",
+  "title": "（虚构）样例试点：把可复算回执做成可验收的交付包",
+  "tool": {
+    "name": "delivery_check",
+    "version": "1.0.0"
+  },
+  "total_files": 16
+}

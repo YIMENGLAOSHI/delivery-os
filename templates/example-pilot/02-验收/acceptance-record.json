@@ -1,0 +1,214 @@
+{
+  "$schema": "../../schema/acceptance-record.schema.json",
+  "schema_version": "1.0.0",
+  "id": "ACCEPT-EXAMPLE-0001",
+  "package_id": "EXAMPLE-PILOT-0001",
+  "charter_ref": "CHARTER-EXAMPLE-0001",
+  "example": true,
+  "example_note": "虚构样例：验收结论、日期与签字均为演示用途，不代表任何真实交付。",
+  "status": "pilot",
+  "claimed_level": null,
+  "items": [
+    {
+      "id": "AI-01",
+      "criterion_ref": "AC-01",
+      "milestone_ref": "M1",
+      "statement": "交付包结构完整：五类阶段文档齐全、全部通过 schema 校验、交叉引用可解析、回执可复算。",
+      "measure": "运行 python3 tools/delivery_check.py check --package <包>，退出码为 0 且 FAIL 计数为 0；机器回执的 core_sha256 可重算。",
+      "required_level": "machine_checked",
+      "status": "pass",
+      "claimed_level": "machine_checked",
+      "evidence": [
+        {
+          "id": "E-001",
+          "kind": "log",
+          "path": "evidence/E-001-validator-selftest.log",
+          "sha256": "f7bd4d507e8de7b4cf39e6070c4dc55aabd882c828a84e2882d479dd9486663a",
+          "bytes": 173,
+          "level": "machine_checked",
+          "mock": false,
+          "example": true,
+          "produced_by": {
+            "tool": "delivery_check",
+            "version": "1.0.0",
+            "command": "python3 tools/delivery_check.py selftest",
+            "environment": "Python 3.11（示例环境声明）",
+            "exit_code": 0
+          },
+          "machine_check": {
+            "receipt_path": "evidence/E-002-selftest.receipt.json",
+            "receipt_sha256": "fd5e56868dbb866cb09f2a5ac069ac8b475ddd64030f7aba785699e36ec92d0c",
+            "attestation": "machine_receipt",
+            "attested": true
+          },
+          "note": "夹具：日志内容为演示数据；真实日志请自行运行 selftest 生成。"
+        }
+      ],
+      "owner": { "role": "交付负责人", "name": "（示例角色）交付负责人" },
+      "reviewer": { "role": "验收负责人", "name": "（示例角色）验收负责人" },
+      "decided_at": "2026-01-12",
+      "rollback_condition": {
+        "trigger": "机器回执不可复算或校验器重跑出现 FAIL",
+        "action": "撤回本条 pass 结论，重新封存并新开变更记录",
+        "owner": { "role": "验收负责人", "name": "（示例角色）验收负责人" }
+      },
+      "notes": "本条只说明交付流程被机器检查接受，不说明任何业务效果。"
+    },
+    {
+      "id": "AI-02",
+      "criterion_ref": "AC-02",
+      "milestone_ref": "M2",
+      "statement": "数据快照的校验和可复算：同一输入重跑得到逐字节一致的快照。",
+      "measure": "用 evidence/repro/make_snapshot.py 重跑，比对输入 / 输出 SHA-256 与登记值一致。",
+      "required_level": "numerically_reproduced",
+      "status": "pass",
+      "claimed_level": "numerically_reproduced",
+      "evidence": [
+        {
+          "id": "E-003",
+          "kind": "artifact",
+          "path": "evidence/E-003-raw-input.csv",
+          "sha256": "25548c2c63b3134aed5f71dd6a7ad8eda48762898dbb69ad56e2e18c0a40cc9a",
+          "bytes": 129,
+          "level": "generated",
+          "example": true,
+          "note": "夹具：10 行虚构数值，仅用于演示快照与指标表的可复算。"
+        },
+        {
+          "id": "E-004",
+          "kind": "artifact",
+          "path": "evidence/E-004-snapshot.csv",
+          "sha256": "ad5efd6ee5e92a11dc5cf13a3857b89f1230125209a1963e469c0b6addc438c5",
+          "bytes": 792,
+          "level": "numerically_reproduced",
+          "example": true,
+          "produced_by": {
+            "tool": "make_snapshot.py",
+            "version": "example-1",
+            "command": "python3 evidence/repro/make_snapshot.py --in evidence/E-003-raw-input.csv --out evidence/E-004-snapshot.csv",
+            "environment": "Python 3.11（示例环境声明）",
+            "exit_code": 0
+          },
+          "reproduction": {
+            "input_path": "evidence/E-003-raw-input.csv",
+            "input_sha256": "25548c2c63b3134aed5f71dd6a7ad8eda48762898dbb69ad56e2e18c0a40cc9a",
+            "output_sha256": "ad5efd6ee5e92a11dc5cf13a3857b89f1230125209a1963e469c0b6addc438c5",
+            "script_path": "evidence/repro/make_snapshot.py",
+            "script_sha256": "5562534c8152af0da0703bf0103d8043c4730fd13c6cf395c3a24f231e28897d",
+            "tolerance": "逐字节一致（SHA-256 相等）",
+            "deterministic": true,
+            "command": "python3 evidence/repro/make_snapshot.py --in evidence/E-003-raw-input.csv --out evidence/E-004-snapshot.csv",
+            "seed": null
+          },
+          "note": "重跑脚本随包提供，tests/ 会重跑并比对哈希。"
+        }
+      ],
+      "owner": { "role": "交付负责人", "name": "（示例角色）交付负责人" },
+      "reviewer": { "role": "验收负责人", "name": "（示例角色）验收负责人" },
+      "decided_at": "2026-01-20",
+      "rollback_condition": {
+        "trigger": "重跑输出与登记哈希不一致",
+        "action": "撤回本条 pass 结论，重新生成证据并新开变更记录",
+        "owner": { "role": "验收负责人", "name": "（示例角色）验收负责人" }
+      }
+    },
+    {
+      "id": "AI-03",
+      "criterion_ref": "AC-03",
+      "milestone_ref": "M2",
+      "statement": "固定种子下基线指标表重跑逐字节一致。",
+      "measure": "用 evidence/repro/make_metrics.py --seed 42 重跑两次，比对输出 SHA-256 完全相同。",
+      "required_level": "numerically_reproduced",
+      "status": "pass",
+      "claimed_level": "numerically_reproduced",
+      "evidence": [
+        {
+          "id": "E-005",
+          "kind": "artifact",
+          "path": "evidence/E-005-metrics.csv",
+          "sha256": "4622576bfc8a4514c925b44f3cec2aa9a1ee06aae88de6de14f3324434d4119b",
+          "bytes": 131,
+          "level": "numerically_reproduced",
+          "example": true,
+          "produced_by": {
+            "tool": "make_metrics.py",
+            "version": "example-1",
+            "command": "python3 evidence/repro/make_metrics.py --in evidence/E-003-raw-input.csv --out evidence/E-005-metrics.csv --seed 42",
+            "environment": "Python 3.11（示例环境声明）",
+            "exit_code": 0
+          },
+          "reproduction": {
+            "input_path": "evidence/E-003-raw-input.csv",
+            "input_sha256": "25548c2c63b3134aed5f71dd6a7ad8eda48762898dbb69ad56e2e18c0a40cc9a",
+            "output_sha256": "4622576bfc8a4514c925b44f3cec2aa9a1ee06aae88de6de14f3324434d4119b",
+            "script_path": "evidence/repro/make_metrics.py",
+            "script_sha256": "833fa2444baebd3cac1aa131d7fc428e48f706cdec98199f603d032e544464d0",
+            "tolerance": "逐字节一致（SHA-256 相等）",
+            "deterministic": true,
+            "command": "python3 evidence/repro/make_metrics.py --in evidence/E-003-raw-input.csv --out evidence/E-005-metrics.csv --seed 42",
+            "seed": 42
+          },
+          "note": "「朴素模型」是均值加固定种子扰动，只演示可复算，不代表任何真实模型效果。"
+        },
+        {
+          "id": "E-006",
+          "kind": "log",
+          "path": "evidence/E-006-rerun.log",
+          "sha256": "1019270c1cd5e9093e2231649ac2cf5173bcdaaed676d2cb641aea783ddf6f06",
+          "bytes": 989,
+          "level": "executed",
+          "example": true,
+          "produced_by": {
+            "tool": "make_snapshot.py + make_metrics.py",
+            "version": "example-1",
+            "command": "两次重跑 evidence/repro/ 下的脚本并比对输出 SHA-256",
+            "environment": "Python 3.11（示例环境声明）",
+            "exit_code": 0
+          },
+          "note": "记录两次重跑的输出哈希；哈希值来自本包脚本的真实重跑。"
+        }
+      ],
+      "owner": { "role": "交付负责人", "name": "（示例角色）交付负责人" },
+      "reviewer": { "role": "验收负责人", "name": "（示例角色）验收负责人" },
+      "decided_at": "2026-01-20",
+      "rollback_condition": {
+        "trigger": "换机器重跑后输出哈希不一致",
+        "action": "撤回本条 pass 结论，先查环境与脚本版本，再新开变更记录",
+        "owner": { "role": "验收负责人", "name": "（示例角色）验收负责人" }
+      }
+    },
+    {
+      "id": "AI-04",
+      "criterion_ref": "AC-04",
+      "milestone_ref": "M3",
+      "statement": "存在独立于交付方的第三方复算记录，覆盖 AC-02 与 AC-03 的数字。",
+      "measure": "独立方出具复算记录，含 party、reference、validated_at 与覆盖范围；口头确认不计。",
+      "required_level": "externally_validated",
+      "status": "not_verified",
+      "claimed_level": null,
+      "evidence": [],
+      "owner": { "role": "验收负责人", "name": "（示例角色）验收负责人" },
+      "rollback_condition": {
+        "trigger": "交接后补到独立方证据，但复算范围与判据不符",
+        "action": "按交接退回政策处理；不得把范围不符的外部记录当作通过",
+        "owner": { "role": "验收负责人", "name": "（示例角色）验收负责人" }
+      },
+      "not_verified": {
+        "reason": "试点周期内未取得独立于交付方的第三方复算记录",
+        "needed_to_verify": "独立方复算记录（party + reference + validated_at + 覆盖范围）",
+        "owner": { "role": "验收负责人", "name": "（示例角色）验收负责人" }
+      },
+      "notes": "保持未验证：包级不得声称 delivered，也不得把本条改写成 pass。"
+    }
+  ],
+  "signoff": [
+    {
+      "role": "验收负责人",
+      "name": "（示例角色）验收负责人",
+      "signed_at": "2026-01-30",
+      "statement": "（示例签署）确认 AI-01 ~ AI-03 的证据可核；AI-04 保持未验证并移交，本包不标为已交付。",
+      "example": true
+    }
+  ],
+  "notes": "包级 claimed_level 为 null：存在未验证项时不得声称整体证据等级。"
+}

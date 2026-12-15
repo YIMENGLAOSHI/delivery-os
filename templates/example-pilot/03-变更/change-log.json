@@ -1,0 +1,68 @@
+{
+  "$schema": "../../schema/change-log.schema.json",
+  "schema_version": "1.0.0",
+  "id": "CHANGELOG-EXAMPLE-0001",
+  "package_id": "EXAMPLE-PILOT-0001",
+  "charter_ref": "CHARTER-EXAMPLE-0001",
+  "example": true,
+  "example_note": "虚构样例：变更内容与日期为演示用途。",
+  "append_only": true,
+  "entries": [
+    {
+      "seq": 1,
+      "id": "CL-001",
+      "at": "2026-01-08",
+      "type": "criteria",
+      "summary": "澄清 AC-04 的记录格式：独立方复算记录必须含 party、reference、validated_at 与覆盖范围，口头确认不计。",
+      "reason": "冻结时只写了「独立方复算」，不同人理解不同；澄清措辞可以避免验收时各说各话。",
+      "affects": ["AC-04"],
+      "owner": { "role": "验收负责人", "name": "（示例角色）验收负责人" },
+      "approver": { "role": "交付负责人", "name": "（示例角色）交付负责人" },
+      "rollback_condition": {
+        "trigger": "独立方无法按该格式出具记录",
+        "action": "回退到原措辞并新开变更记录；不得在验收时临时放宽",
+        "owner": { "role": "验收负责人", "name": "（示例角色）验收负责人" }
+      },
+      "evidence_level_impact": "none",
+      "status": "applied"
+    },
+    {
+      "seq": 2,
+      "id": "CL-002",
+      "at": "2026-01-21",
+      "type": "evidence",
+      "summary": "独立方复算在试点周期内不可得：AI-04 记 not_verified 并移交，包级不声称 delivered。",
+      "reason": "没有独立方证据就不能声称外部验证；按 charter 的退出条件 X-03 以 pilot 状态结束。",
+      "affects": ["AI-04", "M3"],
+      "not_verified_refs": ["NV-01", "AI-04"],
+      "owner": { "role": "验收负责人", "name": "（示例角色）验收负责人" },
+      "approver": { "role": "交付负责人", "name": "（示例角色）交付负责人" },
+      "rollback_condition": {
+        "trigger": "交接后取得独立方复算记录",
+        "action": "新开变更记录重新验收 AI-04；不得直接改写本条或删除未验证项",
+        "owner": { "role": "验收负责人", "name": "（示例角色）验收负责人" }
+      },
+      "evidence_level_impact": "downgrade",
+      "impact_note": "包级 claimed_level 保持 null；AC-04 仍要求 externally_validated，未降低判据。",
+      "status": "applied"
+    },
+    {
+      "seq": 3,
+      "id": "CL-003",
+      "at": "2026-01-22",
+      "type": "evidence",
+      "summary": "补充 E-006 重跑记录作为 AI-03 的执行证据。",
+      "reason": "只有指标表不足以说明「重跑过」；补一份记录两次输出哈希的日志。",
+      "affects": ["E-006", "AI-03"],
+      "owner": { "role": "交付负责人", "name": "（示例角色）交付负责人" },
+      "rollback_condition": {
+        "trigger": "日志中的哈希与登记证据不符",
+        "action": "撤回 E-006 并重新生成；不得手改日志或登记值",
+        "owner": { "role": "交付负责人", "name": "（示例角色）交付负责人" }
+      },
+      "evidence_level_impact": "none",
+      "status": "applied"
+    }
+  ],
+  "notes": "只追加：撤销也要新开条目，不改写已写入的条目。"
+}
