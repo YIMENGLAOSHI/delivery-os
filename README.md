@@ -1,10 +1,10 @@
 # delivery-os
 
-[![CI](https://github.com/yimeng2026/delivery-os/actions/workflows/ci.yml/badge.svg)](https://github.com/yimeng2026/delivery-os/actions/workflows/ci.yml)
+[![CI](https://github.com/YIMENGLAOSHI/delivery-os/actions/workflows/ci.yml/badge.svg)](https://github.com/YIMENGLAOSHI/delivery-os/actions/workflows/ci.yml)
 
 > [!NOTE]
 > **📌 仓库状态** · 🟢 新建 · `Python`（零依赖） · **交付与产业化**
-> 🏠 [账户主页](https://github.com/yimeng2026) ｜ 🗂 [全目录 garden-index](https://github.com/yimeng2026/garden-index) ｜ 📜 [运营登记 garden-registry](https://github.com/yimeng2026/garden-registry)
+> 🏠 [账户主页](https://github.com/YIMENGLAOSHI) ｜ 🗂 [全目录 garden-index](https://github.com/YIMENGLAOSHI/garden-index) ｜ 📜 [运营登记 garden-registry](https://github.com/YIMENGLAOSHI/garden-registry)
 
 **研究 → 试点 → 验收 → 交接 的交付操作系统**：把仓库里的方法（预注册、证据分级、追加式审计留痕）
 变成可校验的交付包——五份阶段 Schema、一套样例交付包、一个零依赖校验器、一份五条线的试点手册。
@@ -118,11 +118,11 @@ python3 -m unittest discover -s tests -v                                   # 测
 
 验收与回执做法的来源（本次建仓前逐条读过）：
 
-- [drug-line](https://github.com/yimeng2026/drug-line) —— 预注册、钉版快照、RIA 回执与「未做」清单
-- [ai-revit-refactored](https://github.com/yimeng2026/ai-revit-refactored) —— `DELIVERY/` 交付包、逐文件 SHA-256 清单、PASS / STALE / NOT_VERIFIED
-- [score-universal-ir](https://github.com/yimeng2026/score-universal-ir) —— 复现胶囊 pack / verify / replay 与「配方不完整就不重放」
-- [ria-lint](https://github.com/yimeng2026/ria-lint) —— `core_sha256` 可复算回执与漂移检查
-- [evidence-schema](https://github.com/yimeng2026/evidence-schema) —— 五级证据量表与零依赖校验 CLI
+- [drug-line](https://github.com/YIMENGLAOSHI/drug-line) —— 预注册、钉版快照、RIA 回执与「未做」清单
+- [ai-revit-refactored](https://github.com/YIMENGLAOSHI/ai-revit-refactored) —— `DELIVERY/` 交付包、逐文件 SHA-256 清单、PASS / STALE / NOT_VERIFIED
+- [score-universal-ir](https://github.com/YIMENGLAOSHI/score-universal-ir) —— 复现胶囊 pack / verify / replay 与「配方不完整就不重放」
+- [ria-lint](https://github.com/YIMENGLAOSHI/ria-lint) —— `core_sha256` 可复算回执与漂移检查
+- [evidence-schema](https://github.com/YIMENGLAOSHI/evidence-schema) —— 五级证据量表与零依赖校验 CLI
 
 本仓尚未登记进 garden-registry（待办，未验证）。
 
