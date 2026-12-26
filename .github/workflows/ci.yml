@@ -53,7 +53,7 @@ jobs:
 
       - name: 上传校验报告
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: delivery-report-py${{ matrix.python }}
           path: reports/
